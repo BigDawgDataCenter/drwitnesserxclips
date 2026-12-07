@@ -44,7 +44,7 @@
       <div class="pane pane-a">
         <div class="film film-title">
           <p class="edge" aria-hidden="true"><span>DWX · Clips</span><span id="film-date">Film 01</span></p>
-          <svg class="ghost-x" viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(50 50) skewX(-8) translate(-50 -50)"><polygon points="15,11 34.5,11 85,89 65.5,89"/><polygon points="65.5,11 85,11 34.5,89 15,89"/></g></svg>
+          <div class="ghost" aria-hidden="true"><svg class="ghost-x" viewBox="0 0 100 100"><g transform="translate(50 50) skewX(-8) translate(-50 -50)"><polygon points="15,11 34.5,11 85,89 65.5,89"/><polygon points="65.5,11 85,11 34.5,89 15,89"/></g></svg></div>
           <h1 id="hero-title"><span class="vh">Dr.Witnesser X Clips. </span><span>Every</span> <span>clutch,</span> <span class="marked">on film.<svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path d="M5 15 C42 4 74 22 112 12 S192 5 232 14 S282 13 296 7"/></svg></span></h1>
           <p class="film-sub">The best moments from Dr.Witnesser X's streams.</p>
           <a class="strip" data-twitch data-awake target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-twitch"/></svg><span>twitch.tv/<b data-handle></b></span></a>
@@ -111,6 +111,12 @@
             </g>
           </svg>
         </div>
+        <!-- a strip of 35 mm film taped to the glass: the three newest clips (filled in by app.js) -->
+        <a class="neg" id="neg" href="#clips" aria-label="The newest clips: jump to the film wall" hidden>
+          <span class="tape tape-s" aria-hidden="true">Newest</span>
+          <span class="neg-frames" id="neg-frames"></span>
+          <span class="neg-edge" aria-hidden="true"><i>DWX 400</i><i>01</i><i>02</i><i>03</i></span>
+        </a>
       </div>
 
       <div class="pane pane-c">

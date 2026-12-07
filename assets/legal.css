@@ -1,22 +1,22 @@
-/* The plain-words pages: privacy and terms. Loads after style.css and reuses its colours and lettering. */
+/* The plain-words pages: privacy and terms. Loads after style.css and reuses its colours and lettering.
+   Same room, lights low: the words sit on the dark wall, the headings are marked in grease pencil. */
 .legal-page .status { margin-left: auto; color: var(--text); }
 .legal-page .status:hover { border-color: var(--ember); background: rgba(255, 122, 26, .12); }
-.legal-page .brand-x { border-radius: 7px; }
 
 .legal { max-width: 800px; margin: 0 auto; padding: clamp(44px, 7vw, 80px) clamp(18px, 4vw, 30px) 84px; }
-.legal .eyebrow { margin-bottom: 16px; color: var(--ember); }
-.legal h1 { font-size: clamp(46px, 8.4vw, 88px); line-height: .9; }
-.legal .updated { margin: 20px 0 34px; font: 700 13px/1 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
-.legal h2 { margin: 46px 0 14px; font-size: clamp(25px, 3.6vw, 32px); line-height: 1.05; letter-spacing: 0; }
-.legal h2::before { content: ""; display: inline-block; width: .4em; height: .8em; margin-right: .45em; background: var(--grad); transform: skewX(-14deg); vertical-align: -.04em; }
-.legal p, .legal li { color: #d6d8de; }
+.legal .eyebrow { margin: 0 0 20px; }
+.legal h1 { margin: 0; padding: 0; font-size: clamp(46px, 8.4vw, 88px); line-height: .9; color: var(--text); text-shadow: 0 0 26px rgba(130, 205, 255, .28); }
+.legal .updated { margin: 20px 0 34px; font: 700 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.legal h2 { position: relative; margin: 46px 0 14px; padding-left: 20px; font: 900 italic clamp(25px, 3.6vw, 32px)/1.05 var(--display); text-transform: uppercase; color: var(--text); }
+.legal h2::before { content: ""; position: absolute; left: 0; top: .12em; bottom: .12em; width: 6px; border-radius: 3px; background: var(--note); transform: rotate(4deg); }
+.legal p, .legal li { color: #d3dde5; }
 .legal p { margin: 0 0 14px; }
 .legal ul { margin: 0 0 16px; padding: 0; list-style: none; }
 .legal li { position: relative; margin: 10px 0; padding-left: 24px; }
-.legal li::before { content: ""; position: absolute; left: 2px; top: .68em; width: 10px; height: 3px; background: var(--ember); transform: skewX(-14deg); }
+.legal li::before { content: ""; position: absolute; left: 2px; top: .68em; width: 10px; height: 3px; border-radius: 2px; background: var(--ember); transform: rotate(-8deg); }
 .legal b { color: var(--text); font-weight: 700; }
 .legal a { color: var(--amber); text-underline-offset: 3px; }
 .legal a:hover { color: #fff; }
-.legal code { font: 500 .86em/1.4 ui-monospace, 'Cascadia Mono', Consolas, monospace; color: var(--steel); word-break: break-all; }
+.legal code { font: 500 .86em/1.4 var(--mono); color: #b9c6d2; word-break: break-all; }
 .legal-page .foot { padding-top: 30px; }
 @media (max-width: 520px) { .legal-page .status .wide { display: none; } }
