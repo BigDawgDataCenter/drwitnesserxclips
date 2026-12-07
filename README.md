@@ -19,6 +19,11 @@ Static site, no build. Hosted on GitHub Pages.
 - `clips.json` is the clips board, newest first:
   `{"clips": [{"id": "<11-character YouTube id>", "title": "...", "game": "Fortnite", "date": "2026-12-07"}]}`.
   With no clips the page shows a short "No clips up yet" card.
+- The board fills itself. Every hour the "Refresh the clips board" job (`.github/workflows/refresh-clips-board.yml`,
+  rules in `tools/refresh-clips-board.py`) reads the public feed of the channel named by `clipsChannelId` in
+  `config.js`, adds new public uploads and drops any clip YouTube no longer shows. GitHub can start the job late;
+  "Run workflow" on the Actions tab refreshes the board right away. An entry edited by hand keeps its fields, so
+  a wrong `game` label can be fixed in `clips.json` and stays fixed.
 - The site address appears in two places: `CNAME` and `index.html` (the `canonical`, `og:url` and `og:image`
   lines).
 
