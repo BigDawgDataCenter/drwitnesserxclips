@@ -3,7 +3,7 @@
 (function () {
   // Defaults keep the page working even if config.js fails to load.
   const C = Object.assign({
-    twitch: 'drwitnesserx', twitchId: '',
+    twitch: 'drwitnesserx', twitchId: '', expect: 'awake',
     clipsYouTube: 'https://www.youtube.com/@DrWitnesserXClips', clipsInstagram: '',
     schedule: { days: [1, 2, 3, 4, 5], hour: 9, minute: 0, tz: 'America/New_York', label: 'Mon to Fri, 9 AM ET' },
     clipsFeed: 'clips.json'
@@ -18,18 +18,20 @@
   let live = null; // null until Twitch has answered, then true or false
   let liveFor = ''; // how long the stream has been running, as Twitch words it, without the seconds
   let asleep = false; // true while his channel is not using this site's name
+  let liveTimer = 0; // the live sign's repeat, stopped while the page sleeps
 
   /* ---------- Is his channel still using this name? ----------
      Twitch does not forward a name that is no longer in use, and a freed name can be taken by someone
      else. The account number stays the same, so ask decapi.me whether the name in config.js still
-     belongs to it. If it does not, the site goes quiet: see sleep(). If the lookup cannot run,
-     config.js is trusted. */
+     belongs to it. The lookup can take several seconds, so the page opens the way config.js expects
+     (`expect`) and switches over by itself when the answer says otherwise: see sleep() and wake().
+     The answer is null when the lookup could not run, and the page then stays as it opened. */
   function nameIsHis() {
     if (!C.twitchId) return Promise.resolve(true);
     return fetch('https://decapi.me/twitch/id/' + encodeURIComponent(C.twitch))
       .then(r => r.status === 400 ? '' : r.ok ? r.text() : Promise.reject())
       .then(t => t.trim() === String(C.twitchId))
-      .catch(() => true);
+      .catch(() => null);
   }
   // Every Twitch link is built from config.js; data-twitch holds an optional sub-page.
   function pointTwitchLinks() {
@@ -39,17 +41,42 @@
   }
   // The quiet state: the clips stay, everything that points at the channel or at his own accounts goes.
   // No link may be left pointing at a name that is not his.
+  const QUIET = [
+    ['#doc-state', 'is out'], ['#status span', 'Off air'],
+    ['#lede', 'No streams under this name right now. The clips are still here.'],
+    ['#follow-title', 'Find the clips'], ['#follow-sub', 'Where these clips go.'], ['.skip', 'Skip to the clips']
+  ];
+  let before = null; // the wording and skip target sleep() replaced, for wake()
   function sleep() {
+    if (asleep) return;
     asleep = true;
+    clearInterval(liveTimer);
+    live = null; liveFor = '';
+    $$('#player iframe, #chat iframe').forEach(f => f.remove());
+    document.body.classList.remove('is-live');
     document.body.classList.add('is-asleep', 'is-out');
-    $$('a[data-twitch]').forEach(a => { a.removeAttribute('href'); a.removeAttribute('target'); });
+    $$('a[data-twitch]').forEach(a => a.removeAttribute('href'));
     $$('[data-awake]').forEach(el => { el.hidden = true; });
-    $('#doc-state').textContent = 'is out';
-    $('#status span').textContent = 'Off air';
-    $('#lede').textContent = 'No streams under this name right now. The clips are still here.';
-    $('#follow-title').textContent = 'Find the clips';
-    $('#follow-sub').textContent = 'Where these clips go.';
-    const skip = $('.skip'); skip.href = '#clips'; skip.textContent = 'Skip to the clips';
+    before = { text: QUIET.map(([sel]) => $(sel).textContent), skip: $('.skip').getAttribute('href') };
+    QUIET.forEach(([sel, text]) => { $(sel).textContent = text; });
+    $('.skip').setAttribute('href', '#clips');
+  }
+  // The live state: Twitch links, the player and chat, the live sign and the countdown.
+  function wake() {
+    if (asleep) {
+      asleep = false;
+      document.body.classList.remove('is-asleep', 'is-out');
+      QUIET.forEach(([sel], i) => { $(sel).textContent = before.text[i]; });
+      $('.skip').setAttribute('href', before.skip);
+      $$('[data-awake]').forEach(el => { el.hidden = false; });
+      pointOtherLinks(); // hides again whatever has no address
+    }
+    pointTwitchLinks();
+    mountStage();
+    liveStatus();
+    clearInterval(liveTimer);
+    liveTimer = setInterval(liveStatus, 120000);
+    tick();
   }
   // Other links come from config.js; an empty value hides the button or tile.
   function pointOtherLinks() {
@@ -65,6 +92,7 @@
 
   /* ---------- Player and chat (parent must be this site's own host) ---------- */
   function mountStage() {
+    if ($('#player iframe')) return;
     const p = document.createElement('iframe');
     p.title = 'Dr.Witnesser X live on Twitch';
     p.allowFullscreen = true;
@@ -89,6 +117,7 @@
   function liveStatus() {
     const api = path => fetch('https://decapi.me/twitch/' + path + '/' + C.twitch).then(r => r.ok ? r.text() : Promise.reject());
     api('uptime').then(up => {
+      if (asleep) return; // the page went quiet while this was on its way
       live = !/offline/i.test(up) && /\d/.test(up);
       // "2 hours, 14 minutes, 5 seconds" becomes "2 hours, 14 minutes"
       liveFor = live ? up.trim().split(/,\s*/).filter(part => /^\d+ (day|hour|minute)s?$/.test(part)).slice(0, 2).join(', ') : '';
@@ -96,7 +125,7 @@
       if (live) {
         Promise.all([api('title').catch(() => ''), api('game').catch(() => '')]).then(([title, game]) => {
           const t = title.trim(), g = game.trim();
-          if (t) $('#live-sub').textContent = t + (g ? ' · ' + g : '');
+          if (t && !asleep) $('#live-sub').textContent = t + (g ? ' · ' + g : '');
         });
       } else {
         $('#live-sub').textContent = 'Off air right now. The player shows the latest stream. Follow on Twitch to hear when the next one starts.';
@@ -243,16 +272,13 @@
   }
 
   pointOtherLinks();
-  // The Twitch links, the player and the live sign wait for the name check, so nothing ever points at
-  // a channel that is not his. The page's markup carries no Twitch address of its own.
+  // The page's markup carries no Twitch address of its own. The page opens the way config.js expects,
+  // then follows the name check, so a link never stays pointed at a channel that is not his.
+  if (C.expect === 'asleep') sleep(); else wake();
   nameIsHis().then(his => {
-    if (!his) { sleep(); return; }
-    pointTwitchLinks();
-    mountStage();
-    liveStatus();
-    setInterval(liveStatus, 120000);
+    if (his === null || his === !asleep) return;
+    if (his) wake(); else sleep();
   });
-  tick();
   setInterval(tick, 1000);
   loadClips();
   verseOfTheDay();

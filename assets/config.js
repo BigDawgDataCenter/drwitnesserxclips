@@ -7,6 +7,11 @@ window.DOC = {
   twitch: 'drwitnesserx',
   twitchId: '506265929',
 
+  // How the page opens while that check is still on its way (it can take several seconds):
+  // 'awake' while his channel uses this name, 'asleep' while it does not. Only a head start: the check
+  // still decides, and the page switches over by itself if this line is out of date.
+  expect: 'awake',
+
   // Where the clips go. These are OUR clip accounts, never his own YouTube or Instagram.
   // Leave clipsInstagram empty until Reels are live: its button and tile stay hidden while it is empty.
   clipsYouTube: 'https://www.youtube.com/@DrWitnesserXClips',
