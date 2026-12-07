@@ -16,6 +16,8 @@ window.DOC = {
   // Leave clipsInstagram empty until Reels are live: its button and tile stay hidden while it is empty.
   clipsYouTube: 'https://www.youtube.com/@DrWitnesserXClips',
   clipsInstagram: '',
+  // The clips channel's own id. The clips board is filled from this channel's public feed (see the README).
+  clipsChannelId: 'UC5w95yv5JkfiUGl20Uxecfw',
 
   // His own channels. An empty value hides that button or tile.
   tiktok: 'https://www.tiktok.com/@drwitnesserx',
