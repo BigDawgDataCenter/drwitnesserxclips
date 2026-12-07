@@ -12,6 +12,10 @@ Static site, no build. Hosted on GitHub Pages.
   the name, the site goes quiet by itself: the player, the chat, the countdown and every link to Twitch and to
   his own accounts disappear, and the clips stay. It wakes up by itself when the name is back. Nothing to edit
   either way.
+- The lookup can take several seconds, so the page does not wait for it. It opens the way `expect` in
+  `config.js` says (`'awake'` or `'asleep'`) and switches over by itself when the answer says otherwise. If the
+  lookup cannot run, the page stays as it opened. Set `expect` to match when the channel changes its name, so
+  visitors see the right page from the first second.
 - `clips.json` is the clips board, newest first:
   `{"clips": [{"id": "<11-character YouTube id>", "title": "...", "game": "Fortnite", "date": "2026-12-07"}]}`.
   With no clips the page shows a short "No clips up yet" card.
@@ -33,6 +37,9 @@ Static site, no build. Hosted on GitHub Pages.
 Ember on charred steel. Everything is drawn for this site: the X mark (`assets/badge.svg`), the cracked-ember
 strips in the hero (`assets/cracks-bottom.svg`, `assets/cracks-top.svg`) and the steel streaks
 (`assets/streaks.svg`). `tools/draw-cracks.py` redraws the strips; the checked-in files are all the site needs.
+
+`brand/` holds the art for the clips channel in the same look: the profile picture, the YouTube banner, the
+share card and the video watermark. The pages do not load these files.
 
 Fonts: Kanit (display) and Chakra Petch (text), both under the SIL Open Font License. The licence texts sit next
 to the font files in `assets/fonts/`.
