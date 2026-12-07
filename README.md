@@ -38,6 +38,14 @@ Static site, no build. Hosted on GitHub Pages.
   chosen to lead with love: kindness, friendship, peace, joy and courage.
 - No cookies of our own, no browser storage, no analytics. Fonts are served from this site.
 
+## Temporary files for Instagram
+
+Instagram downloads a Reel from a web address, so the clip tool puts each clip, for a minute or two, on this
+repo's one release tagged `reels` ("Temporary files") and deletes it again. Nothing else belongs on that release.
+`.github/workflows/sweep-temporary-files.yml` is the cleaner that works without the clip tool's computer: the tool
+starts it before every upload, and it deletes whatever is older than 20 minutes and writes `last-sweep: <time>`
+into the release's text. `privacy.html` describes all of this for visitors.
+
 ## The look
 
 Ember on charred steel. Everything is drawn for this site: the X mark (`assets/badge.svg`), the cracked-ember
