@@ -30,7 +30,7 @@
   <h2>The short version</h2>
   <ul>
     <li>This website has no accounts, sign-ups, forms, ads, analytics or trackers. We don't collect personal information through it.</li>
-    <li>Clips are posted to <b>our own</b> YouTube channel, DrWitnesserX Clips, and nowhere else. The tool never touches anyone else's Google or YouTube account.</li>
+    <li>Clips are posted to <b>our own</b> YouTube channel, DrWitnesserX Clips, and <b>our own</b> Instagram account, drwitnesserxclips, and nowhere else. The tool never touches anyone else's Google, YouTube or Instagram account.</li>
     <li>Clips are checked by an automated child-safety filter, read once more by an automated check right before they post, then posted on a schedule. A person does not approve each one first. Our team looks over what went up.</li>
     <li>Anything with a sign of a child never posts on its own. It is discarded, or it waits for a person.</li>
     <li>To make clips, the tool reads the stream's public chat for a few minutes at a time and sends text (never video, audio or names) to an AI service. Details are below.</li>
@@ -46,7 +46,7 @@
   </ul>
 
   <h2>The clip tool and YouTube</h2>
-  <p>Dr.Witnesser X Clips records Dr.Witnesser X's <b>public</b> Twitch stream while it is live and makes short clips for our own YouTube channel. It can also make clips from his <b>public past broadcasts</b> (Twitch VODs) that are still on his channel. Those are downloaded from Twitch in 10-minute pieces and go through exactly the same steps, filter and rules as a live recording. Clips are picked automatically, and a child-safety filter checks every one.</p>
+  <p>Dr.Witnesser X Clips records Dr.Witnesser X's <b>public</b> Twitch stream while it is live and makes short clips for our own YouTube channel and Instagram account. It can also make clips from his <b>public past broadcasts</b> (Twitch VODs) that are still on his channel. Those are downloaded from Twitch in 10-minute pieces and go through exactly the same steps, filter and rules as a live recording. Clips are picked automatically, and a child-safety filter checks every one.</p>
   <p><b>Clips are posted automatically, on a schedule.</b> A person does not approve each one first. Right before a clip posts, an automated check reads the finished clip once more against our rules for what we post. A clip that does not clearly pass is not posted: it waits for a person. Our team looks over what went up and takes down anything that should not be there.</p>
   <p><b>Children are the exception.</b> If the filter picks up any sign of a child in a recording, including the streamer talking about his own family, nothing from that recording posts on its own. It is discarded, or it waits until a person approves it. A recording the tool could not hear clearly waits for a person too. A held clip nobody approves is deleted, as described below.</p>
   <p>The filter is automated and works by listening for words, so it can miss things. That is why our team looks over what was posted. If a clip is up that should not be, email <a href="mailto:drwitnesserxclips@gmail.com">drwitnesserxclips@gmail.com</a> and it comes down the same day.</p>
@@ -55,6 +55,18 @@
     <li>It asks Google for exactly one permission, upload only (<code>https://www.googleapis.com/auth/youtube.upload</code>). It uploads videos to our own signed-in channel, DrWitnesserX Clips, and keeps a record of what we posted: the title and links.</li>
     <li>It cannot read the channel, comments or analytics. It never reads anyone's watch history, subscriptions, email or other Google data, and it never accesses any other channel or account.</li>
     <li>The only Google account connected to it for this channel is our own. We can disconnect it at any time from the <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google security settings page</a>.</li>
+  </ul>
+
+  <h2>Instagram Reels</h2>
+  <p>A clip that has posted to YouTube may also be posted, a few minutes later, as a Reel on our own Instagram account, <b>drwitnesserxclips</b>. The same checks come first: the child-safety filter, and the automated read right before posting. Anything with a sign of a child, or that the tool could not hear clearly, waits for a person before it can post anywhere.</p>
+  <ul>
+    <li><b>How a clip gets to Instagram.</b> Instagram does not take a file sent from our computer. It downloads the video from a web address. So for each Reel, the clip (and its cover picture, if it has one) is uploaded under a random name to the releases area of our <b>public</b> GitHub repository, Instagram fetches it, and the file is then deleted from GitHub.</li>
+    <li><b>It is public, not hidden.</b> While the file is there, anyone can see it listed on that release page and download it, with no sign-in. A copy someone downloads in that time stays with them.</li>
+    <li><b>How long.</b> Usually a minute or two. If Instagram is slow, the tool gives up after about 15 minutes and deletes the file. If something goes wrong, our computer removes any file older than 20 minutes the next time it checks, which is every 10 minutes. And before each file goes up, our computer starts a clean-up job on GitHub that deletes it about 30 minutes later, even if our computer goes off in the meantime. Nothing goes up unless GitHub has accepted that job, though GitHub does not promise to run it exactly on time.</li>
+    <li><b>If a file will not delete,</b> or that clean-up job on GitHub does not report back, the tool raises an alarm and stops posting to Instagram until it is fixed.</li>
+    <li><b>How the tool is connected.</b> It is connected to our Instagram account with Instagram's own login, not through Facebook. It uses that connection to check which account it is connected to, to publish Reels, to read back each post's link, and to read the numbers Instagram shows us about our own posts: views, reach, likes, saves, shares and how many comments each one has. We use those numbers to learn which kinds of clips people enjoy. It never reads or sends messages, and it never reads what the comments say.</li>
+    <li>The only Instagram account connected to the tool is our own, and we can disconnect it at any time in Instagram's settings.</li>
+    <li>Posting there is subject to the <a href="https://help.instagram.com/581066165581870" target="_blank" rel="noopener">Instagram Terms of Use</a> and the <a href="https://developers.facebook.com/terms/" target="_blank" rel="noopener">Meta Platform Terms</a>. Meta's handling of data is covered by the <a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener">Meta Privacy Policy</a>, and files on GitHub by <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.</li>
   </ul>
 
   <h2>Twitch chat</h2>
@@ -73,8 +85,10 @@
     <li><b>Uncut clip originals, and held clips nobody approved:</b> deleted after 3 days.</li>
     <li><b>Finished clips and working logs on our computer:</b> deleted after 30 days.</li>
     <li><b>Clips we set aside (quarantine):</b> never posted. The clip, and its preview in our private review tool, are kept for up to 60 days after that decision so we can look again, then deleted automatically.</li>
+    <li><b>Numbers about our own Instagram posts</b> (views, likes and the like): kept on our computer so we can compare clips over time. They are totals, with nothing about who watched.</li>
+    <li><b>The temporary Instagram file on GitHub:</b> deleted once Instagram has it, usually within a minute or two (see Instagram Reels above for the worst cases).</li>
     <li><b>Previews of clips waiting for approval:</b> kept in a private GitHub repository that only our reviewer can see.</li>
-    <li><b>Kept:</b> the title and links of what we posted. Clips on YouTube stay up until we remove them there.</li>
+    <li><b>Kept:</b> the title and links of what we posted. Clips on YouTube and Instagram stay up until we remove them there.</li>
   </ul>
   <p>Our clips are family friendly. Moments where a child is heard, spoken to or in the room are left out, and we skip drama.</p>
 
