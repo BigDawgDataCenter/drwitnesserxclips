@@ -13,108 +13,216 @@
 <meta property="og:url" content="https://witnesser.bigdaddydatacenter.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0b0d">
+<meta name="theme-color" content="#05080c">
 <link rel="canonical" href="https://witnesser.bigdaddydatacenter.com/">
 <link rel="icon" href="assets/badge.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/kanit-italic-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-<a class="skip" href="#live">Skip to the live stream</a>
+<body class="strike">
+<a class="skip" href="#clips">Skip to the clips</a>
 
 <header class="top">
   <a class="brand" href="#top" aria-label="Dr.Witnesser X Clips, home">
     <svg class="brand-x" viewBox="0 0 100 100" aria-hidden="true"><use href="#x"/></svg>
     <span class="brand-name"><b>Dr.</b>Witnesser X</span>
-    <span class="plate plate-s"><span>Clips</span></span>
+    <span class="tape tape-s">Clips</span>
   </a>
   <nav class="nav" aria-label="Sections">
-    <a href="#live" data-awake>Live</a><a href="#clips">Clips</a><a href="#verse">Verse</a><a href="#follow">Follow</a>
+    <a href="#live" data-awake>Live</a><a href="#clips">Clips</a><a href="#verse">Daily dose</a><a href="#follow">Follow</a>
   </nav>
   <a class="status" id="status" data-twitch target="_blank" rel="noopener"><i></i><span>Twitch</span></a>
 </header>
 
 <main id="top">
-  <!-- HERO: the sign on the door. "Is in" while he is live, "is out" while he is not. -->
-  <section class="hero">
-    <svg class="hero-x" viewBox="0 0 100 100" aria-hidden="true"><use href="#x"/></svg>
-    <div class="hero-in">
-      <p class="eyebrow"><span class="slash" aria-hidden="true"></span>Clips from Dr.Witnesser X</p>
-      <h1>The Doc <span class="state" id="doc-state">is on Twitch</span></h1>
-      <p class="lede" id="lede">Live on Twitch, Monday to Friday at 9 AM Eastern.</p>
-      <div class="cta">
-        <a class="btn btn-ember" id="hero-live" data-twitch data-awake target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-twitch"/></svg><b>Watch on Twitch</b></span></a>
-        <a class="btn" href="#clips"><span><b>See the clips</b></span></a>
-      </div>
-    </div>
-  </section>
+  <!-- HERO: a wall viewer with three films on it. The title, an X-ray of a controller, and the sign
+       that says whether the Doc is in. -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="viewer">
+      <p class="viewer-plate" aria-hidden="true"><b>Witnesser</b> X-Ray Viewer <i></i></p>
 
-  <!-- LIVE: player and chat -->
-  <section id="live" class="live" data-awake>
-    <div class="head">
-      <h2><span class="slash" aria-hidden="true"></span>Live</h2>
-      <p id="live-sub">The stream plays right here. Open Twitch to follow and chat.</p>
-    </div>
-    <div class="live-grid">
-      <div class="screen">
-        <div class="player" id="player"><p class="loading">Loading the stream…</p></div>
-      </div>
-      <aside class="side">
-        <div class="chat" id="chat"></div>
-        <div class="next cut">
-          <span class="label" id="next-label">Next stream</span>
-          <b id="next-time">Mon to Fri, 9 AM ET</b>
-          <div class="countdown" id="countdown" aria-live="polite"></div>
+      <div class="pane pane-a">
+        <div class="film film-title">
+          <p class="edge" aria-hidden="true"><span>DWX · Clips</span><span id="film-date">Film 01</span></p>
+          <div class="ghost" aria-hidden="true"><svg class="ghost-x" viewBox="0 0 100 100"><g transform="translate(50 50) skewX(-8) translate(-50 -50)"><polygon points="15,11 34.5,11 85,89 65.5,89"/><polygon points="65.5,11 85,11 34.5,89 15,89"/></g></svg></div>
+          <h1 id="hero-title"><span class="vh">Dr.Witnesser X Clips. </span><span>Every</span> <span>clutch,</span> <span class="marked">on film.<svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path d="M5 15 C42 4 74 22 112 12 S192 5 232 14 S282 13 296 7"/></svg></span></h1>
+          <p class="film-sub">The best moments from Dr.Witnesser X's streams.</p>
+          <a class="strip" data-twitch data-awake target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-twitch"/></svg><span>twitch.tv/<b data-handle></b></span></a>
         </div>
-      </aside>
+      </div>
+
+      <div class="pane pane-b">
+        <div class="film film-pad">
+          <p class="edge" aria-hidden="true"><span>Controller · front view</span><span class="lead-r">R</span></p>
+          <svg class="pad" viewBox="0 0 520 440" role="img" aria-label="An X-ray of a game controller. A note by the right stick says: clutch lives here. A note by a rumble motor says: hype motor.">
+            <g class="xr" filter="url(#xglow)">
+              <!-- triggers and their springs, behind the shell -->
+              <path class="x-edge" d="M96 100C100 76 124 62 154 62C170 62 180 68 182 82L182 94"/>
+              <path class="x-edge" d="M424 100C420 76 396 62 366 62C350 62 340 68 338 82L338 94"/>
+              <path class="x-spring" d="M112 89l6-10l6 10l6-10l6 10l6-10l6 10l6-10l6 10"/>
+              <path class="x-spring" d="M408 89l-6-10l-6 10l-6-10l-6 10l-6-10l-6 10l-6-10l-6 10"/>
+              <!-- the shell: a thick ghost for the plastic wall, a fine line for its edge -->
+              <path class="x-wall" d="M150 92C190 86 330 86 370 92C410 92 438 104 452 136C476 190 492 262 484 310C480 344 458 362 436 352C410 340 388 292 360 262C344 246 320 240 300 240L220 240C200 240 176 246 160 262C132 292 110 340 84 352C62 362 40 344 36 310C28 262 44 190 68 136C82 104 110 92 150 92Z"/>
+              <path class="x-shell" d="M150 92C190 86 330 86 370 92C410 92 438 104 452 136C476 190 492 262 484 310C480 344 458 362 436 352C410 340 388 292 360 262C344 246 320 240 300 240L220 240C200 240 176 246 160 262C132 292 110 340 84 352C62 362 40 344 36 310C28 262 44 190 68 136C82 104 110 92 150 92Z"/>
+              <!-- the board and its traces -->
+              <path class="x-pcb" d="M118 120H402L420 152L406 224H332L320 212H200L188 224H114L100 152Z"/>
+              <path class="x-trace" d="M244 180H226L214 168H165M276 180H290L300 170H336L348 158H350M276 192H293M244 192H223M260 167V142M252 116V101M260 116V101M268 116V101M150 121V112M370 121V112M116 224C104 240 92 252 84 274M404 224C416 240 428 252 436 274"/>
+              <!-- the chip -->
+              <rect class="x-metal" x="245" y="171" width="30" height="30" rx="2"/>
+              <rect class="x-pins" x="240" y="166" width="40" height="40"/>
+              <!-- the plug, the shoulder contacts -->
+              <rect class="x-metal" x="242" y="82" width="36" height="18" rx="3"/>
+              <rect class="x-edge" x="248" y="87" width="24" height="8" rx="1.5"/>
+              <rect class="x-metal soft" x="128" y="100" width="24" height="9" rx="2"/>
+              <rect class="x-metal soft" x="368" y="100" width="24" height="9" rx="2"/>
+              <!-- left stick -->
+              <g class="stick stick-l" transform="translate(140 152)">
+                <rect class="x-metal soft" x="-24" y="-24" width="48" height="48" rx="7"/>
+                <circle class="x-ring" r="31"/><circle class="x-ring" r="20"/><circle class="x-cap" r="11"/>
+                <path class="x-trace" d="M-31 0H31M0-31V31"/>
+              </g>
+              <!-- d-pad -->
+              <path class="x-part" d="M190 172h16v16h16v16h-16v16h-16v-16h-16v-16h16Z"/>
+              <circle class="x-cap" cx="198" cy="196" r="4"/>
+              <!-- right stick -->
+              <g class="stick stick-r" transform="translate(322 196)">
+                <rect class="x-metal soft" x="-23" y="-23" width="46" height="46" rx="7"/>
+                <circle class="x-ring" r="29"/><circle class="x-ring" r="19"/><circle class="x-cap" r="10"/>
+                <path class="x-trace" d="M-29 0H29M0-29V29"/>
+              </g>
+              <!-- face buttons, the middle buttons -->
+              <circle class="x-part" cx="386" cy="128" r="12"/><circle class="x-part" cx="410" cy="152" r="12"/><circle class="x-part" cx="386" cy="176" r="12"/><circle class="x-part" cx="362" cy="152" r="12"/>
+              <circle class="x-cap" cx="386" cy="128" r="4.5"/><circle class="x-cap" cx="410" cy="152" r="4.5"/><circle class="x-cap" cx="386" cy="176" r="4.5"/><circle class="x-cap" cx="362" cy="152" r="4.5"/>
+              <circle class="x-part" cx="260" cy="130" r="11"/><circle class="x-part" cx="231" cy="150" r="6"/><circle class="x-part" cx="289" cy="150" r="6"/>
+              <!-- rumble motors in the grips -->
+              <g transform="translate(80 296) rotate(-14)"><rect class="x-metal" x="-14" y="-22" width="28" height="40" rx="5"/><path class="x-metal" d="M-13 22a13 13 0 0 0 26 0Z"/><path class="x-trace" d="M0-22V-30"/></g>
+              <g transform="translate(440 296) rotate(14)"><rect class="x-metal" x="-14" y="-22" width="28" height="40" rx="5"/><path class="x-metal" d="M-13 22a13 13 0 0 0 26 0Z"/><path class="x-trace" d="M0-22V-30"/></g>
+              <!-- screws -->
+              <g class="x-screw"><circle cx="150" cy="107" r="5"/><circle cx="370" cy="107" r="5"/><circle cx="58" cy="232" r="5"/><circle cx="462" cy="232" r="5"/><circle cx="260" cy="226" r="5"/></g>
+            </g>
+            <!-- grease pencil -->
+            <g class="note" filter="url(#wax)">
+              <path d="M286 190C284 162 312 147 337 151C363 156 373 182 367 207C360 233 328 243 304 233C283 224 277 200 290 177"/>
+              <path d="M290 304C306 292 314 272 314 250M305 261L314 247L325 259"/>
+              <text transform="translate(250 318) rotate(-5)" text-anchor="middle"><tspan x="0" y="0">clutch</tspan><tspan x="0" y="31">lives here</tspan></text>
+              <path d="M74 388C70 368 72 350 78 334M69 346L78 331L88 343"/>
+              <text class="sm" transform="translate(22 416) rotate(-4)">hype motor</text>
+              <path class="heart" d="M446 392c-9-8-17-13-17-21c0-6 5-9 9-9c4 0 7 2 8 5c1-3 4-5 8-5c4 0 9 3 9 9c0 8-8 13-17 21Z"/>
+            </g>
+          </svg>
+        </div>
+        <!-- a strip of 35 mm film taped to the glass: the three newest clips (filled in by app.js) -->
+        <a class="neg" id="neg" href="#clips" aria-label="The newest clips: jump to the film wall" hidden>
+          <span class="tape tape-s" aria-hidden="true">Newest</span>
+          <span class="neg-frames" id="neg-frames"></span>
+          <span class="neg-edge" aria-hidden="true"><i>DWX 400</i><i>01</i><i>02</i><i>03</i></span>
+        </a>
+      </div>
+
+      <div class="pane pane-c">
+        <div class="film film-sign">
+          <p class="edge" aria-hidden="true"><span>Status</span><span>Read live</span></p>
+          <p class="sign-top">The Doc <span class="vh" id="doc-state">is on Twitch</span><span aria-hidden="true">is</span></p>
+          <div class="sign-words" aria-hidden="true">
+            <span class="w w-in">In<svg viewBox="0 0 200 120" preserveAspectRatio="none"><path pathLength="1" d="M30 64C22 30 70 8 112 10C160 12 192 34 186 64C180 98 130 112 86 108C44 104 12 86 20 56C26 34 52 20 84 16"/></svg></span>
+            <span class="w w-out">Out<svg viewBox="0 0 200 120" preserveAspectRatio="none"><path pathLength="1" d="M30 64C22 30 70 8 112 10C160 12 192 34 186 64C180 98 130 112 86 108C44 104 12 86 20 56C26 34 52 20 84 16"/></svg></span>
+          </div>
+          <p class="lede" id="lede">Live on Twitch, Monday to Friday at 9 AM Eastern.</p>
+          <div class="countdown" id="countdown" role="timer" data-awake></div>
+          <a class="btn btn-ember" id="hero-live" data-twitch data-awake target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-twitch"/></svg><b>Watch on Twitch</b></a>
+        </div>
+      </div>
     </div>
-    <div class="live-acts">
-      <a class="btn btn-ember" data-twitch target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-twitch"/></svg><b>Follow on Twitch</b></span></a>
-      <a class="btn" data-twitch="schedule" target="_blank" rel="noopener"><span><b>Full schedule</b></span></a>
-      <a class="btn" href="https://discord.gg/wstmhCj7mA" data-link="discord" data-awake target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-discord"/></svg><b>Discord</b></span></a>
+
+    <div class="desk">
+      <div class="desk-links">
+        <a class="btn" href="#clips"><b>See the clips</b></a>
+        <a class="btn btn-quiet" href="#verse"><b>Daily dose</b></a>
+      </div>
+      <p class="glow-note" aria-hidden="true">lead with love <svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></p>
+      <div class="switch-wrap">
+        <span class="tape tape-s" aria-hidden="true">Lights</span>
+        <button class="lightswitch" id="lights" type="button" role="switch" aria-checked="true" aria-label="Viewer lights"><span class="lever"></span></button>
+      </div>
     </div>
   </section>
 
-  <!-- CLIPS: newest Shorts from the clips channel -->
+  <!-- LIVE: a small monitor. The Twitch player is only loaded while he is live. -->
+  <section id="live" class="live" data-awake aria-labelledby="live-h">
+    <h2 class="vh" id="live-h">Live</h2>
+    <div class="rack">
+      <p class="rack-led"><i></i><b id="next-label">Twitch</b></p>
+      <div class="trace" aria-hidden="true"><svg viewBox="0 0 600 60" preserveAspectRatio="none"><path d="M0 34h52l8-5l8 5h10l5 5l7-30l8 42l6-17h10l10-7l10 7h16h52l8-5l8 5h10l5 5l7-30l8 42l6-17h10l10-7l10 7h16h52l8-5l8 5h10l5 5l7-30l8 42l6-17h10l10-7l10 7h16h52l8-5l8 5h10l5 5l7-30l8 42l6-17h10l10-7l10 7h16"/></svg></div>
+      <p class="rack-text"><b id="next-time">Mon to Fri, 9 AM ET</b><small id="live-sub">The stream plays right here while he is live.</small></p>
+      <div class="rack-acts">
+        <a class="btn btn-ember" data-twitch target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-twitch"/></svg><b>Follow on Twitch</b></a>
+        <a class="btn" data-twitch="videos" target="_blank" rel="noopener"><b>Past streams</b></a>
+        <a class="btn" data-twitch="schedule" target="_blank" rel="noopener"><b>Full schedule</b></a>
+      </div>
+    </div>
+    <div class="screen" id="screen" hidden>
+      <div class="player" id="player"></div>
+      <p class="screen-note">Chat happens on Twitch. <a data-twitch target="_blank" rel="noopener">Open the stream there</a> to follow and say hello.</p>
+    </div>
+  </section>
+
+  <!-- CLIPS: the film wall. Newest Shorts from the clips channel. -->
   <section id="clips" class="clips">
     <div class="head">
-      <h2><span class="slash" aria-hidden="true"></span>Fresh cuts</h2>
-      <p>The newest clips from the stream.</p>
+      <span class="tape">Clips</span>
+      <h2>Fresh films</h2>
+      <p>The newest moments from the stream. <span class="hint-hover">Hover a film to develop it.</span><span class="hint-touch">They develop as you scroll.</span></p>
     </div>
     <div class="filters" id="filters" role="tablist" aria-label="Filter clips"></div>
     <div class="reel" id="reel"></div>
-    <div class="reel-empty cut" id="reel-empty" hidden>
+    <div class="reel-empty" id="reel-empty" hidden>
       <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#x"/></svg>
-      <div><b>No clips up yet</b><p>The first ones are on the way.</p></div>
+      <div><b>No films up yet</b><p>The first clips are on the way.</p></div>
     </div>
     <div class="clips-acts">
-      <a class="btn" id="yt-link" href="https://www.youtube.com/@DrWitnesserXClips" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-yt"/></svg><b>All clips on YouTube</b></span></a>
-      <a class="btn" id="ig-link" href="#" target="_blank" rel="noopener" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg><b>Clips on Instagram</b></span></a>
+      <a class="btn" id="yt-link" href="https://www.youtube.com/@DrWitnesserXClips" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-yt"/></svg><b>All clips on YouTube</b></a>
+      <a class="btn" id="ig-link" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg><b>Clips on Instagram</b></a>
     </div>
   </section>
 
-  <!-- VERSE: one verse a day -->
-  <section id="verse" class="verse">
-    <div class="verse-in">
-      <span class="label">Verse of the day</span>
-      <blockquote id="verse-text"><p></p><cite></cite></blockquote>
+  <!-- DAILY DOSE: one verse a day, and the hours -->
+  <section id="verse" class="dose">
+    <div class="head">
+      <span class="tape">Daily dose</span>
+      <h2>Verse of the day</h2>
+    </div>
+    <div class="dose-grid">
+      <figure class="rx">
+        <span class="rx-mark" aria-hidden="true">Rx</span>
+        <blockquote id="verse-text"><p></p><cite></cite></blockquote>
+        <figcaption><span id="dose-no">One a day</span><span>One a day</span></figcaption>
+      </figure>
+      <div class="hours" data-awake>
+        <h3>Office hours</h3>
+        <dl>
+          <div><dt>Live on Twitch</dt><dd data-sched>Mon to Fri, 9 AM ET</dd></div>
+          <div><dt>In your time</dt><dd data-next>9 AM Eastern</dd></div>
+          <div data-cliptimes><dt>New clips</dt><dd><span data-cliptimes-text>Around 3 PM and 7 PM ET</span>, most days</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 
   <!-- FOLLOW: where to find him, and where the clips go -->
   <section id="follow" class="follow">
     <div class="head">
-      <h2><span class="slash" aria-hidden="true"></span><span id="follow-title">Find the Doc</span></h2>
+      <span class="tape">Follow</span>
+      <h2 id="follow-title">Find the Doc</h2>
       <p id="follow-sub">His own channels, and where these clips go.</p>
     </div>
     <div class="tiles">
-      <a class="tile cut tile-wide t-twitch" data-twitch data-awake target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-twitch"/></svg><span><b>Twitch</b><small>Live <span data-sched>Mon to Fri, 9 AM ET</span></small></span><em>Follow</em></a>
-      <a class="tile cut t-yt" href="https://www.youtube.com/@DrWitnesserXClips" data-link="clipsYouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-yt"/></svg><span><b>YouTube</b><small>The clips channel</small></span><em>Watch</em></a>
-      <a class="tile cut t-ig" href="#" data-link="clipsInstagram" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg><span><b>Instagram</b><small>Clips as Reels</small></span><em>Watch</em></a>
-      <a class="tile cut t-tt" href="https://www.tiktok.com/@drwitnesserx" data-link="tiktok" data-awake target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tt"/></svg><span><b>TikTok</b><small>@drwitnesserx</small></span><em>Follow</em></a>
-      <a class="tile cut t-x" href="https://x.com/DrWitnesserX" data-link="x" data-awake target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg><span><b>X</b><small>@DrWitnesserX</small></span><em>Follow</em></a>
-      <a class="tile cut t-dc" href="https://discord.gg/wstmhCj7mA" data-link="discord" data-awake target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-discord"/></svg><span><b>Discord</b><small>The community</small></span><em>Join</em></a>
-      <a class="tile cut t-tip" href="#" data-link="tip" data-awake target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg><span><b>Support</b><small>Tips go straight to him</small></span><em>Tip</em></a>
+      <a class="tile tile-wide t-twitch" data-twitch data-awake target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-twitch"/></svg><span><b>Twitch</b><small>Live <span data-sched>Mon to Fri, 9 AM ET</span></small></span><em>Follow</em></a>
+      <a class="tile t-yt" href="https://www.youtube.com/@DrWitnesserXClips" data-link="clipsYouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-yt"/></svg><span><b>YouTube</b><small>The clips channel</small></span><em>Watch</em></a>
+      <a class="tile t-ig" href="#" data-link="clipsInstagram" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg><span><b>Instagram</b><small>Clips as Reels</small></span><em>Watch</em></a>
+      <a class="tile t-tt" href="https://www.tiktok.com/@drwitnesserx" data-link="tiktok" data-awake target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tt"/></svg><span><b>TikTok</b><small>@drwitnesserx</small></span><em>Follow</em></a>
+      <a class="tile t-x" href="https://x.com/DrWitnesserX" data-link="x" data-awake target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg><span><b>X</b><small>@DrWitnesserX</small></span><em>Follow</em></a>
+      <a class="tile t-dc" href="https://discord.gg/wstmhCj7mA" data-link="discord" data-awake target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-discord"/></svg><span><b>Discord</b><small>The community</small></span><em>Join</em></a>
+      <a class="tile t-tip" href="#" data-link="tip" data-awake target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg><span><b>Support</b><small>Tips go straight to him</small></span><em>Tip</em></a>
     </div>
   </section>
 </main>
@@ -126,11 +234,15 @@
   <p class="small"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
 </footer>
 
-<!-- Icons and the X mark (drawn for this site; no avatars, not his logo) -->
+<!-- Icons, the X mark and the film effects (all drawn for this site; no avatars, not his logo) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="g-ember" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc64d"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#d93f06"/></linearGradient>
     <linearGradient id="g-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#cfd3da"/><stop offset="1" stop-color="#8c919b"/></linearGradient>
+    <!-- the soft bloom of an exposed film -->
+    <filter id="xglow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <!-- the waxy edge of a grease pencil -->
+    <filter id="wax" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>
     <symbol id="x" viewBox="0 0 100 100">
       <g transform="translate(50 50) skewX(-8) translate(-50 -50)">
         <polygon points="15,11 34.5,11 85,89 65.5,89" fill="url(#g-steel)"/>
