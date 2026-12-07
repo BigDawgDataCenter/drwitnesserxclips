@@ -1,12 +1,12 @@
-// Dr.Witnesser X Clips: the name check, the sign on the status film, the player (only while he is
-// live), the next-stream countdown, the film wall, the light switch and the verse of the day.
+// Dr.Witnesser X Clips: the name check, the live sign, the player and chat, the next-stream
+// countdown, the clips board and the verse of the day.
 (function () {
   // Defaults keep the page working even if config.js fails to load.
   const C = Object.assign({
     twitch: 'drwitnesserx', twitchId: '', expect: 'awake',
     clipsYouTube: 'https://www.youtube.com/@DrWitnesserXClips', clipsInstagram: '',
     schedule: { days: [1, 2, 3, 4, 5], hour: 9, minute: 0, tz: 'America/New_York', label: 'Mon to Fri, 9 AM ET' },
-    clipTimes: '', clipsFeed: 'clips.json'
+    clipsFeed: 'clips.json'
   }, window.DOC || {});
   // Twitch embeds only run on https pages.
   if (location.protocol === 'http:' && location.hostname !== 'localhost' && !/^127\./.test(location.hostname)) {
@@ -38,42 +38,41 @@
     $$('a[data-twitch]').forEach(a => {
       a.href = 'https://www.twitch.tv/' + C.twitch + (a.dataset.twitch ? '/' + a.dataset.twitch : '');
     });
-    $$('[data-handle]').forEach(el => { el.textContent = C.twitch; });
   }
   // The quiet state: the clips stay, everything that points at the channel or at his own accounts goes.
   // No link may be left pointing at a name that is not his.
   const QUIET = [
     ['#doc-state', 'is out'], ['#status span', 'Off air'],
     ['#lede', 'No streams under this name right now. The clips are still here.'],
-    ['#follow-title', 'Find the clips'], ['#follow-sub', 'Where these clips go.']
+    ['#follow-title', 'Find the clips'], ['#follow-sub', 'Where these clips go.'], ['.skip', 'Skip to the clips']
   ];
-  let before = null; // the wording sleep() replaced, for wake()
+  let before = null; // the wording and skip target sleep() replaced, for wake()
   function sleep() {
     if (asleep) return;
     asleep = true;
     clearInterval(liveTimer);
     live = null; liveFor = '';
-    unmountStage();
+    $$('#player iframe, #chat iframe').forEach(f => f.remove());
     document.body.classList.remove('is-live');
     document.body.classList.add('is-asleep', 'is-out');
     $$('a[data-twitch]').forEach(a => a.removeAttribute('href'));
-    $$('[data-handle]').forEach(el => { el.textContent = ''; });
     $$('[data-awake]').forEach(el => { el.hidden = true; });
-    before = QUIET.map(([sel]) => $(sel).textContent);
+    before = { text: QUIET.map(([sel]) => $(sel).textContent), skip: $('.skip').getAttribute('href') };
     QUIET.forEach(([sel, text]) => { $(sel).textContent = text; });
-    renderBoard();
+    $('.skip').setAttribute('href', '#clips');
   }
-  // The live state: Twitch links, the monitor, the sign and the countdown.
+  // The live state: Twitch links, the player and chat, the live sign and the countdown.
   function wake() {
     if (asleep) {
       asleep = false;
       document.body.classList.remove('is-asleep', 'is-out');
-      QUIET.forEach(([sel], i) => { $(sel).textContent = before[i]; });
+      QUIET.forEach(([sel], i) => { $(sel).textContent = before.text[i]; });
+      $('.skip').setAttribute('href', before.skip);
       $$('[data-awake]').forEach(el => { el.hidden = false; });
       pointOtherLinks(); // hides again whatever has no address
-      renderBoard();
     }
     pointTwitchLinks();
+    mountStage();
     liveStatus();
     clearInterval(liveTimer);
     liveTimer = setInterval(liveStatus, 120000);
@@ -89,39 +88,30 @@
     $('#yt-link').href = C.clipsYouTube;
     const ig = $('#ig-link'); ig.hidden = !C.clipsInstagram; if (C.clipsInstagram) ig.href = C.clipsInstagram;
     if (C.schedule.label) $$('[data-sched]').forEach(el => { el.textContent = C.schedule.label; });
-    $$('[data-cliptimes]').forEach(el => { el.hidden = !C.clipTimes; });
-    if (C.clipTimes) $$('[data-cliptimes-text]').forEach(el => { el.textContent = C.clipTimes; });
   }
 
-  /* ---------- The monitor ----------
-     The Twitch player is only loaded while he is live, and it is taken away again when the stream
-     ends. Off air the page loads nothing from Twitch. `parent` must be this site's own host. */
+  /* ---------- Player and chat (parent must be this site's own host) ---------- */
   function mountStage() {
-    $('#screen').hidden = false;
     if ($('#player iframe')) return;
     const p = document.createElement('iframe');
     p.title = 'Dr.Witnesser X live on Twitch';
+    p.allowFullscreen = true;
     p.allow = 'autoplay; fullscreen';
-    p.src = 'https://player.twitch.tv/?channel=' + encodeURIComponent(C.twitch) + '&parent=' + host + '&muted=true&autoplay=true';
+    p.src = 'https://player.twitch.tv/?channel=' + C.twitch + '&parent=' + host + '&muted=true&autoplay=true';
     $('#player').appendChild(p);
-  }
-  function unmountStage() {
-    $$('#player iframe').forEach(f => f.remove());
-    $('#screen').hidden = true;
+    const chat = document.createElement('iframe');
+    chat.title = 'Twitch chat';
+    chat.src = 'https://www.twitch.tv/embed/' + C.twitch + '/chat?parent=' + host + '&darkpopout';
+    $('#chat').appendChild(chat);
   }
 
-  /* ---------- The sign (decapi.me: small public Twitch lookup) ----------
-     Only whether he is live, for how long, and which game. Never the stream's title. */
-  let game = '';
+  /* ---------- The sign on the door (decapi.me: small public Twitch lookup) ---------- */
   function paintSign() {
     document.body.classList.toggle('is-live', live === true);
     document.body.classList.toggle('is-out', live === false);
     $('#doc-state').textContent = live === true ? 'is in' : live === false ? 'is out' : 'is on Twitch';
     $('#status span').textContent = live === true ? 'Live now' : live === false ? 'Off air' : 'Twitch';
     $('#hero-live b').textContent = live === true ? 'Watch live' : 'Follow on Twitch';
-    $('#live-sub').textContent = live === true ? (game ? 'Playing ' + game + '.' : 'On air right now.')
-      : 'The stream plays right here while he is live.';
-    if (live === true) mountStage(); else unmountStage();
     tick();
   }
   function liveStatus() {
@@ -131,9 +121,15 @@
       live = !/offline/i.test(up) && /\d/.test(up);
       // "2 hours, 14 minutes, 5 seconds" becomes "2 hours, 14 minutes"
       liveFor = live ? up.trim().split(/,\s*/).filter(part => /^\d+ (day|hour|minute)s?$/.test(part)).slice(0, 2).join(', ') : '';
-      if (!live) game = '';
       paintSign();
-      if (live) api('game').then(g => { if (!asleep && live) { game = g.trim().slice(0, 60); paintSign(); } }).catch(() => {});
+      if (live) {
+        Promise.all([api('title').catch(() => ''), api('game').catch(() => '')]).then(([title, game]) => {
+          const t = title.trim(), g = game.trim();
+          if (t && !asleep) $('#live-sub').textContent = t + (g ? ' · ' + g : '');
+        });
+      } else {
+        $('#live-sub').textContent = 'Off air right now. The player shows the latest stream. Follow on Twitch to hear when the next one starts.';
+      }
     }).catch(() => {});
   }
 
@@ -164,11 +160,13 @@
     const now = new Date(), at = nextStream(now), cd = $('#countdown');
     if (!at) return;
     const local = at.toLocaleString([], { weekday: 'long', hour: 'numeric', minute: '2-digit' });
-    $('#next-label').textContent = live === true ? 'On air' : live === false ? 'Standby' : 'Twitch';
-    $('#next-time').textContent = live === true ? (liveFor ? 'Live for ' + liveFor : 'Live right now') : 'Next stream: ' + local + ' your time';
+    $('#next-label').textContent = live === true ? 'On air' : 'Next stream';
+    $('#next-time').textContent = live === true ? (liveFor ? 'Live for ' + liveFor : 'Live right now') : local + ' your time';
     $('#lede').textContent = live === true ? 'Live right now on Twitch.' : 'Next stream: ' + local + ' your time.';
-    $$('[data-next]').forEach(el => { el.textContent = local; });
-    if (live === true) { cd.innerHTML = '<span class="now">' + esc(liveFor ? 'Live for ' + liveFor : 'On air') + '</span>'; return; }
+    if (live === true) {
+      if (!cd.querySelector('a')) cd.innerHTML = '<a class="now" href="https://www.twitch.tv/' + encodeURIComponent(C.twitch) + '" target="_blank" rel="noopener">Watch on Twitch</a>';
+      return;
+    }
     const ms = at - now;
     if (ms <= 0) { cd.innerHTML = '<span class="now">Any minute now</span>'; return; }
     const d = Math.floor(ms / 86400000), h = Math.floor(ms / 3600000) % 24, m = Math.floor(ms / 60000) % 60, sec = Math.floor(ms / 1000) % 60;
@@ -176,37 +174,26 @@
     cd.innerHTML = (d ? cell(d, 'days') : '') + cell(h, 'hrs') + cell(m, 'min') + cell(sec, 'sec');
   }
 
-  /* ---------- The film wall ---------- */
-  function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  /* ---------- The clips board ---------- */
+  const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ytId = s => /^[\w-]{11}$/.test(s || '') ? s : '';
-  const thumb = (id, name) => 'https://i.ytimg.com/vi/' + id + '/' + name + '.jpg';
-  const ROW = 4; // films in a full row on a wide screen
   let clips = [], filter = 'all';
-  let seer = null; // develops a film once it is well inside the screen, where there is no hover
 
-  function card(c, n, newest) {
+  function card(c) {
     const id = ytId(c.id);
     if (!id) return '';
     const when = c.date ? new Date(/^\d{4}-\d\d-\d\d$/.test(c.date) ? c.date + 'T12:00' : c.date).toLocaleDateString([], { month: 'short', day: 'numeric' }) : '';
-    // Shorts are upright. "oar2" is YouTube's thumbnail in the video's own shape; where a clip has
-    // none, the load check below falls back to the standard one, whose middle holds the upright frame.
+    // Shorts are upright. YouTube's standard thumbnail holds the upright frame in its middle, so the
+    // card crops to that.
     return '<article class="clip">' +
-      '<div class="clip-film"><button class="clip-shot' + (newest ? ' developed' : '') + '" data-play="' + id + '" aria-label="Play: ' + esc(c.title) + '">' +
-      '<img loading="lazy" alt="" data-id="' + id + '" src="' + thumb(id, 'oar2') + '">' +
-      '<span class="clip-tag">Film ' + String(n).padStart(2, '0') + '</span>' +
-      '<span class="clip-play"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></span></button></div>' +
+      '<button class="clip-shot" data-play="' + id + '" aria-label="Play: ' + esc(c.title) + '">' +
+      '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg">' +
+      '<span class="clip-play"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></span></button>' +
       '<b class="clip-title">' + esc(c.title) + '</b>' +
       '<span class="clip-meta">' + esc([c.game, when].filter(Boolean).join(' · ')) + '</span>' +
       '<div class="clip-acts"><a href="https://www.youtube.com/shorts/' + id + '" target="_blank" rel="noopener">YouTube</a>' +
       '<button data-share="' + id + '" data-title="' + esc(c.title) + '">Share</button></div>' +
       '</article>';
-  }
-  // A blank film for the next clip, while the first row has room and the channel is awake.
-  function blank() {
-    return '<article class="clip clip-next"><div class="clip-film"><div class="clip-shot blank">' +
-      '<span class="clip-tag">Next film</span><span class="dev">Developing</span></div></div>' +
-      '<b class="clip-title">The next clip is on its way</b>' +
-      '<span class="clip-meta">' + esc(C.clipTimes ? C.clipTimes + ', most days' : 'New clips most days') + '</span></article>';
   }
   function renderFilters() {
     const games = [...new Set(clips.map(c => c.game).filter(Boolean))];
@@ -215,47 +202,15 @@
       '<button class="chip' + (t === filter ? ' on' : '') + '" role="tab" aria-selected="' + (t === filter) + '" data-f="' + esc(t) + '">' + (t === 'all' ? 'All' : esc(t)) + '</button>').join('');
   }
   function renderBoard() {
-    // Films are numbered in the order they were posted: the first clip is Film 01.
-    const shown = clips.map((c, i) => [c, clips.length - i, i === 0]).filter(([c]) => filter === 'all' || c.game === filter).slice(0, 12);
-    let html = shown.map(([c, n, newest]) => card(c, n, newest)).join('');
-    if (html && !asleep && filter === 'all' && shown.length < ROW) html += blank();
+    const html = clips.filter(c => filter === 'all' || c.game === filter).slice(0, 12).map(card).join('');
     $('#reel').innerHTML = html;
     $('#reel-empty').hidden = !!html;
     renderFilters();
-    renderStrip();
-    if (seer) $$('#reel .clip-shot[data-play]').forEach(el => seer.observe(el));
-  }
-  // The strip of film on the viewer: the three newest clips, whatever the filter says. A frame with no
-  // clip yet stays unexposed.
-  function renderStrip() {
-    const newest = clips.slice(0, 3);
-    $('#neg').hidden = !newest.length;
-    $('#neg-frames').innerHTML = [0, 1, 2].map(i => {
-      const id = newest[i] && ytId(newest[i].id);
-      return '<span class="fr">' + (id ? '<img alt="" data-id="' + id + '" src="' + thumb(id, 'oar2') + '">' : '') + '</span>';
-    }).join('');
   }
   function loadClips() {
     fetch(C.clipsFeed + '?v=' + Math.floor(Date.now() / 600000)).then(r => r.ok ? r.json() : { clips: [] })
       .catch(() => ({ clips: [] }))
       .then(d => { clips = (d.clips || []).filter(c => ytId(c.id)).sort((a, b) => String(b.date).localeCompare(String(a.date))); renderBoard(); });
-  }
-  // A clip with no upright thumbnail answers with YouTube's small grey stand-in, or not at all.
-  function standardThumb(e) {
-    const img = e.target;
-    if (!img || img.tagName !== 'IMG' || !img.dataset.id || img.dataset.fell) return;
-    if (e.type === 'load' && img.naturalWidth > 200) return;
-    img.dataset.fell = '1';
-    img.src = thumb(img.dataset.id, 'hqdefault');
-  }
-  ['#reel', '#neg'].forEach(sel => {
-    $(sel).addEventListener('load', standardThumb, true);
-    $(sel).addEventListener('error', standardThumb, true);
-  });
-  if ('IntersectionObserver' in window && window.matchMedia && matchMedia('(hover: none)').matches) {
-    seer = new IntersectionObserver(seen => seen.forEach(s => {
-      if (s.isIntersecting) { s.target.classList.add('developed'); seer.unobserve(s.target); }
-    }), { threshold: .7 });
   }
   document.addEventListener('click', e => {
     const f = e.target.closest('[data-f]');
@@ -272,17 +227,6 @@
       if (navigator.share) navigator.share({ title, url }).catch(() => {});
       else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => { sh.textContent = 'Link copied'; setTimeout(() => { sh.textContent = 'Share'; }, 1800); });
     }
-  });
-
-  /* ---------- The light switch ----------
-     Lights off: the glass goes dark, the films glow and the clips show in their own colours.
-     Nothing is remembered: the page always opens with the lights on. */
-  const lights = $('#lights');
-  lights.addEventListener('click', () => {
-    const off = document.body.classList.toggle('lights-off');
-    lights.setAttribute('aria-checked', String(!off));
-    document.body.classList.remove('strike');
-    if (!off) { void document.body.offsetWidth; document.body.classList.add('strike'); } // the tubes strike again
   });
 
   /* ---------- Verse of the day (King James Version, public domain) ----------
@@ -322,13 +266,10 @@
   ];
   function verseOfTheDay() {
     const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
-    const n = day % VERSES.length, [text, ref] = VERSES[n];
+    const [text, ref] = VERSES[day % VERSES.length];
     $('#verse-text p').textContent = text;
     $('#verse-text cite').textContent = ref + ' (KJV)';
-    $('#dose-no').textContent = 'No. ' + String(n + 1).padStart(2, '0') + ' of ' + VERSES.length;
   }
-  // The date in the corner of the title film, the way a film is stamped on the day it is shot.
-  $('#film-date').textContent = new Date().toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: '2-digit' }).replace(/\//g, '.');
 
   pointOtherLinks();
   // The page's markup carries no Twitch address of its own. The page opens the way config.js expects,

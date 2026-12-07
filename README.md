@@ -5,11 +5,11 @@ Static site, no build. Hosted on GitHub Pages.
 ## What to edit
 
 - `assets/config.js` is the one place for channel facts: his Twitch name and account number, the clips YouTube
-  and Instagram links, his own TikTok, X, Discord and tip links, the stream schedule, and `clipTimes` (when new
-  clips usually go up, in plain words). An empty value hides its button, tile or line.
+  and Instagram links, his own TikTok, X, Discord and tip links, and the stream schedule. An empty link hides
+  its button or tile.
 - This site is about one name only. `twitchId` is the account number behind the Twitch name, and it never
   changes. The page asks decapi.me whether the name still belongs to that number. If the channel stops using
-  the name, the site goes quiet by itself: the player, the countdown and every link to Twitch and to
+  the name, the site goes quiet by itself: the player, the chat, the countdown and every link to Twitch and to
   his own accounts disappear, and the clips stay. It wakes up by itself when the name is back. Nothing to edit
   either way.
 - The lookup can take several seconds, so the page does not wait for it. It opens the way `expect` in
@@ -18,7 +18,7 @@ Static site, no build. Hosted on GitHub Pages.
   visitors see the right page from the first second.
 - `clips.json` is the clips board, newest first:
   `{"clips": [{"id": "<11-character YouTube id>", "title": "...", "game": "Fortnite", "date": "2026-12-07"}]}`.
-  With no clips the page shows a short "No films up yet" card.
+  With no clips the page shows a short "No clips up yet" card.
 - The board fills itself. Every hour the "Refresh the clips board" job (`.github/workflows/refresh-clips-board.yml`,
   rules in `tools/refresh-clips-board.py`) reads the public feed of the channel named by `clipsChannelId` in
   `config.js`, adds new public uploads and drops any clip YouTube no longer shows. GitHub can start the job late;
@@ -29,16 +29,10 @@ Static site, no build. Hosted on GitHub Pages.
 
 ## How it works
 
-- The Twitch player is on the page only while he is live, and it is taken away again when the stream ends. Off
-  air the page loads nothing from Twitch. There is no chat box: chat happens on Twitch. The player uses the
-  page's own hostname as `parent`, so any domain works without an edit. Twitch embeds need https.
-- Whether he is live, for how long, and which game: decapi.me (public, no key). Never the stream's title. The
-  sign on the third film reads IN while he is live and OUT while he is not, with a ring round the true word.
-- The film wall shows the newest 12 clips. A film is blue until it develops into full colour: under the mouse,
-  or as it scrolls into view on a touch screen. The newest one is already developed. The strip of film taped to
-  the viewer shows the three newest.
-- The light switch under the viewer turns the room lights off: the glass goes dark, the films glow and the clips
-  show in their own colours. Nothing is stored; the page always opens with the lights on.
+- Twitch player and chat use the page's own hostname as `parent`, so any domain works without an edit. Twitch
+  embeds need https.
+- Live status, stream title and game: decapi.me (public, no key). The sign in the hero reads "is in" while he is
+  live and "is out" while he is not.
 - The next-stream countdown comes from `schedule` in `config.js` and is shown in the visitor's own time zone.
 - Verse of the day: King James Version (public domain), whole verses, word for word, 31 in rotation. They are
   chosen to lead with love: kindness, friendship, peace, joy and courage.
@@ -54,27 +48,14 @@ into the release's text. `privacy.html` describes all of this for visitors.
 
 ## The look
 
-The lightbox: a dark reading room with an X-ray viewer on the wall, because the name is a doctor, a witness
-and an X. The hero is the viewer with three films on it (the title, an X-ray of a game controller with
-grease-pencil notes, and the sign that says whether the Doc is in). Clips are films on a wall, the verse of the
-day is a paper slip, and small headings are strips from a label maker. Three colours do the work: film blue for
-anything on a film, ember for the grease pencil and the brand, signal green for things that are switched on.
+Ember on charred steel. Everything is drawn for this site: the X mark (`assets/badge.svg`), the cracked-ember
+strips in the hero (`assets/cracks-bottom.svg`, `assets/cracks-top.svg`) and the steel streaks
+(`assets/streaks.svg`). `tools/draw-cracks.py` redraws the strips; the checked-in files are all the site needs.
 
-Everything is drawn for this site, in the page's own code: the X mark (`assets/badge.svg`), the controller, the
-film strip. There are no photos and no stock pictures.
+`brand/` holds the art for the clips channel in the same look: the profile picture, the YouTube banner, the
+share card and the video watermark. The pages do not load these files.
 
-What the look never does: no bones or skulls, no medical claims or cures, viewers are never called patients,
-and nothing that makes fun of him or of doctors.
-
-`og-image.jpg` is the picture that shows when the site's link is shared. `tools/share-card.html` draws it from
-the page's own parts; how to save it is written at the top of that file.
-
-`brand/` holds the art for the clips channel, made in the earlier ember-on-steel look: the profile picture, the
-YouTube banner, the share card and the video watermark. `tools/draw-cracks.py` drew its backdrop. The pages do
-not load these files.
-
-Fonts: Kanit (display), Chakra Petch (text), IBM Plex Mono (labels), Kalam (the verse), all under the SIL Open
-Font License, and Permanent Marker (the grease pencil) under the Apache License 2.0. The licence texts sit next
+Fonts: Kanit (display) and Chakra Petch (text), both under the SIL Open Font License. The licence texts sit next
 to the font files in `assets/fonts/`.
 
 ## Rules

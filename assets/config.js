@@ -29,9 +29,6 @@ window.DOC = {
   // `label` is the wording shown on the page; change it together with the hour.
   schedule: { days: [1, 2, 3, 4, 5], hour: 9, minute: 0, tz: 'America/New_York', label: 'Mon to Fri, 9 AM ET' },
 
-  // When new clips usually go up, in plain words for the "Office hours" card. Empty hides that line.
-  clipTimes: 'Around 3 PM and 7 PM ET',
-
   // The clips board: { "clips": [ { "id": "<11-char YouTube id>", "title": "...", "game": "Fortnite", "date": "2026-12-07" } ] }
   clipsFeed: 'clips.json'
 };
