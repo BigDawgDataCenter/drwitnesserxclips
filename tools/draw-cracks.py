@@ -4,12 +4,12 @@
 Plates come from a Voronoi diagram. The cracks between them glow where `heat` is high and thin out to nothing
 where lettering sits. Everything is drawn from a fixed seed, so a re-run gives the same art.
 
-  python3 tools/draw-cracks.py bottom assets/cracks-bottom.svg 33   strip along the foot of the hero; tiles left to right without a seam
-  python3 tools/draw-cracks.py top    assets/cracks-top.svg 21      strip along the top of the hero; tiles the same way
+  python3 tools/draw-cracks.py bottom cracks-bottom.svg 33          a strip that tiles left to right without a seam (the site's first look used it)
+  python3 tools/draw-cracks.py top    cracks-top.svg 21             the same, for a top edge
   python3 tools/draw-cracks.py banner banner-backdrop.svg 8         YouTube banner backdrop, 2560x1440, logo area in the middle left clear
   python3 tools/draw-cracks.py share  share-backdrop.svg 8          share image backdrop, 1200x630
 
-Needs numpy and scipy (pip install numpy scipy). The site itself needs nothing: the SVG files are checked in.
+Needs numpy and scipy (pip install numpy scipy). The site does not use this art any more; the channel art in brand/ does.
 """
 import math, sys
 import numpy as np

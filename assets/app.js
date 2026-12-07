@@ -101,7 +101,6 @@
     if ($('#player iframe')) return;
     const p = document.createElement('iframe');
     p.title = 'Dr.Witnesser X live on Twitch';
-    p.allowFullscreen = true;
     p.allow = 'autoplay; fullscreen';
     p.src = 'https://player.twitch.tv/?channel=' + encodeURIComponent(C.twitch) + '&parent=' + host + '&muted=true&autoplay=true';
     $('#player').appendChild(p);
@@ -223,7 +222,18 @@
     $('#reel').innerHTML = html;
     $('#reel-empty').hidden = !!html;
     renderFilters();
+    renderStrip();
     if (seer) $$('#reel .clip-shot[data-play]').forEach(el => seer.observe(el));
+  }
+  // The strip of film on the viewer: the three newest clips, whatever the filter says. A frame with no
+  // clip yet stays unexposed.
+  function renderStrip() {
+    const newest = clips.slice(0, 3);
+    $('#neg').hidden = !newest.length;
+    $('#neg-frames').innerHTML = [0, 1, 2].map(i => {
+      const id = newest[i] && ytId(newest[i].id);
+      return '<span class="fr">' + (id ? '<img alt="" data-id="' + id + '" src="' + thumb(id, 'oar2') + '">' : '') + '</span>';
+    }).join('');
   }
   function loadClips() {
     fetch(C.clipsFeed + '?v=' + Math.floor(Date.now() / 600000)).then(r => r.ok ? r.json() : { clips: [] })
@@ -238,8 +248,10 @@
     img.dataset.fell = '1';
     img.src = thumb(img.dataset.id, 'hqdefault');
   }
-  $('#reel').addEventListener('load', standardThumb, true);
-  $('#reel').addEventListener('error', standardThumb, true);
+  ['#reel', '#neg'].forEach(sel => {
+    $(sel).addEventListener('load', standardThumb, true);
+    $(sel).addEventListener('error', standardThumb, true);
+  });
   if ('IntersectionObserver' in window && window.matchMedia && matchMedia('(hover: none)').matches) {
     seer = new IntersectionObserver(seen => seen.forEach(s => {
       if (s.isIntersecting) { s.target.classList.add('developed'); seer.unobserve(s.target); }
