@@ -2,7 +2,7 @@
 window.DOC = {
   // His Twitch channel under this name, and the account number behind it. The number never changes.
   // The page checks that the name still belongs to the number. If the channel stops using this name,
-  // the site goes quiet by itself: no player, no chat, no Twitch or social links, only the clips.
+  // the site goes quiet by itself: no player, no Twitch or social links, only the clips.
   // It wakes up by itself when the channel uses the name again. Nothing to edit either way.
   twitch: 'drwitnesserx',
   twitchId: '506265929',
@@ -13,9 +13,9 @@ window.DOC = {
   expect: 'awake',
 
   // Where the clips go. These are OUR clip accounts, never his own YouTube or Instagram.
-  // Leave clipsInstagram empty until Reels are live: its button and tile stay hidden while it is empty.
+  // An empty clipsInstagram hides its button and tile. Reels are live since Dec 7 2026.
   clipsYouTube: 'https://www.youtube.com/@DrWitnesserXClips',
-  clipsInstagram: '',
+  clipsInstagram: 'https://www.instagram.com/drwitnesserxclips/',
   // The clips channel's own id. The clips board is filled from this channel's public feed (see the README).
   clipsChannelId: 'UC5w95yv5JkfiUGl20Uxecfw',
 

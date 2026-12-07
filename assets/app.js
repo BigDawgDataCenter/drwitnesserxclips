@@ -59,6 +59,7 @@
     $$('a[data-twitch]').forEach(a => a.removeAttribute('href'));
     $$('[data-handle]').forEach(el => { el.textContent = ''; });
     $$('[data-awake]').forEach(el => { el.hidden = true; });
+    fitTiles();
     before = QUIET.map(([sel]) => $(sel).textContent);
     QUIET.forEach(([sel, text]) => { $(sel).textContent = text; });
     renderBoard();
@@ -91,6 +92,13 @@
     if (C.schedule.label) $$('[data-sched]').forEach(el => { el.textContent = C.schedule.label; });
     $$('[data-cliptimes]').forEach(el => { el.hidden = !C.clipTimes; });
     if (C.clipTimes) $$('[data-cliptimes-text]').forEach(el => { el.textContent = C.clipTimes; });
+    fitTiles();
+  }
+  // The Twitch tile is wide only when that fills the rows: with an odd number of tiles showing.
+  function fitTiles() {
+    const shown = [...$$('.tiles > .tile')].filter(t => !t.hidden).length;
+    const tw = $('.tiles > .t-twitch');
+    if (tw) tw.classList.toggle('tile-wide', shown % 2 === 1);
   }
 
   /* ---------- The monitor ----------
