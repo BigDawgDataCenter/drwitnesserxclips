@@ -31,7 +31,7 @@
   <ul>
     <li>This website has no accounts, sign-ups, forms, ads, analytics or trackers. We don't collect personal information through it.</li>
     <li>Clips are posted to <b>our own</b> YouTube channel, DrWitnesserX Clips, and nowhere else. The tool never touches anyone else's Google or YouTube account.</li>
-    <li>Clips are checked by an automated child-safety filter, then posted on a schedule. A person does not approve each one first. Our team looks over what went up.</li>
+    <li>Clips are checked by an automated child-safety filter, read once more by an automated check right before they post, then posted on a schedule. A person does not approve each one first. Our team looks over what went up.</li>
     <li>Anything with a sign of a child never posts on its own. It is discarded, or it waits for a person.</li>
     <li>To make clips, the tool reads the stream's public chat for a few minutes at a time and sends text (never video, audio or names) to an AI service. Details are below.</li>
     <li>Want a clip changed or taken down? Email us and it comes down the same day.</li>
@@ -47,7 +47,7 @@
 
   <h2>The clip tool and YouTube</h2>
   <p>Dr.Witnesser X Clips records Dr.Witnesser X's <b>public</b> Twitch stream while it is live and makes short clips for our own YouTube channel. It can also make clips from his <b>public past broadcasts</b> (Twitch VODs) that are still on his channel. Those are downloaded from Twitch in 10-minute pieces and go through exactly the same steps, filter and rules as a live recording. Clips are picked automatically, and a child-safety filter checks every one.</p>
-  <p><b>Clips are posted automatically, on a schedule.</b> A person does not approve each one first. Our team looks over what went up and takes down anything that should not be there.</p>
+  <p><b>Clips are posted automatically, on a schedule.</b> A person does not approve each one first. Right before a clip posts, an automated check reads the finished clip once more against our rules for what we post. A clip that does not clearly pass is not posted: it waits for a person. Our team looks over what went up and takes down anything that should not be there.</p>
   <p><b>Children are the exception.</b> If the filter picks up any sign of a child in a recording, including the streamer talking about his own family, nothing from that recording posts on its own. It is discarded, or it waits until a person approves it. A recording the tool could not hear clearly waits for a person too. A held clip nobody approves is deleted, as described below.</p>
   <p>The filter is automated and works by listening for words, so it can miss things. That is why our team looks over what was posted. If a clip is up that should not be, email <a href="mailto:drwitnesserxclips@gmail.com">drwitnesserxclips@gmail.com</a> and it comes down the same day.</p>
   <ul>
@@ -62,6 +62,7 @@
 
   <h2>What is sent to an AI service</h2>
   <p>Speech from the stream is turned into text on our own computer. That text, plus a few short chat messages without usernames, is sent to Anthropic's Claude to help pick moments. It also gets the times of loud moments, the game name, how many clip requests chat made, and clip titles. No video, audio or viewer names are sent. If the child-safety filter finds that a child is heard, spoken to or in the room, that piece of the stream and its chat are dropped and nothing is sent.</p>
+  <p>Right before a clip posts without a person's approval, the words said in that finished clip are turned into text on our own computer once more. That text, with the clip's title, cover text, tags and the game name, is sent to Claude to check the clip against our rules for what we post. No video, audio or viewer names are sent. The child-safety filter reads those words first, and if it finds any sign of a child, nothing is sent and the clip waits for a person. A short note of the answer is kept with the clip on our computer.</p>
 
   <h2>Family talk</h2>
   <p>When the streamer talks about his own family, that moment can become a clip, but it never posts on its own. It is posted only after a person approves it. A recording where a child is heard, spoken to or in the room is still discarded.</p>

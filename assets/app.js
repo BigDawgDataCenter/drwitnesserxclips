@@ -162,8 +162,7 @@
     const local = at.toLocaleString([], { weekday: 'long', hour: 'numeric', minute: '2-digit' });
     $('#next-label').textContent = live === true ? 'On air' : 'Next stream';
     $('#next-time').textContent = live === true ? (liveFor ? 'Live for ' + liveFor : 'Live right now') : local + ' your time';
-    $('#lede').textContent = live === true ? 'Live right now on Twitch. Bringing the Gospel to Gamers.'
-      : 'Bringing the Gospel to Gamers. Next stream: ' + local + ' your time.';
+    $('#lede').textContent = live === true ? 'Live right now on Twitch.' : 'Next stream: ' + local + ' your time.';
     if (live === true) {
       if (!cd.querySelector('a')) cd.innerHTML = '<a class="now" href="https://www.twitch.tv/' + encodeURIComponent(C.twitch) + '" target="_blank" rel="noopener">Watch on Twitch</a>';
       return;
@@ -230,39 +229,40 @@
     }
   });
 
-  /* ---------- Verse of the day (King James Version, public domain) ---------- */
+  /* ---------- Verse of the day (King James Version, public domain) ----------
+     Whole verses, word for word. Chosen to lead with love: kindness, friendship, peace, joy and courage. */
   const VERSES = [
-    ['For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.', 'John 3:16'],
-    ['Go ye into all the world, and preach the gospel to every creature.', 'Mark 16:15'],
-    ['For I am not ashamed of the gospel of Christ: for it is the power of God unto salvation to every one that believeth; to the Jew first, and also to the Greek.', 'Romans 1:16'],
-    ['Come unto me, all ye that labour and are heavy laden, and I will give you rest.', 'Matthew 11:28'],
-    ['Trust in the LORD with all thine heart; and lean not unto thine own understanding.', 'Proverbs 3:5'],
-    ['I can do all things through Christ which strengtheneth me.', 'Philippians 4:13'],
-    ['Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.', 'Joshua 1:9'],
-    ['Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me.', 'John 14:6'],
-    ['The LORD is my shepherd; I shall not want.', 'Psalm 23:1'],
-    ['But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us.', 'Romans 5:8'],
-    ['For by grace are ye saved through faith; and that not of yourselves: it is the gift of God: Not of works, lest any man should boast.', 'Ephesians 2:8-9'],
-    ['Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven.', 'Matthew 5:16'],
-    ['Be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ\'s sake hath forgiven you.', 'Ephesians 4:32'],
-    ['Thy word is a lamp unto my feet, and a light unto my path.', 'Psalm 119:105'],
-    ['This is the day which the LORD hath made; we will rejoice and be glad in it.', 'Psalm 118:24'],
-    ['Casting all your care upon him; for he careth for you.', '1 Peter 5:7'],
-    ['If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.', '1 John 1:9'],
+    ['Let all your things be done with charity.', '1 Corinthians 16:14'],
+    ['A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another.', 'John 13:34'],
+    ['And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ’s sake hath forgiven you.', 'Ephesians 4:32'],
+    ['A friend loveth at all times, and a brother is born for adversity.', 'Proverbs 17:17'],
+    ['Rejoice with them that do rejoice, and weep with them that weep.', 'Romans 12:15'],
+    ['A merry heart doeth good like a medicine: but a broken spirit drieth the bones.', 'Proverbs 17:22'],
+    ['Blessed are the peacemakers: for they shall be called the children of God.', 'Matthew 5:9'],
+    ['Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up, Doth not behave itself unseemly, seeketh not her own, is not easily provoked, thinketh no evil; Rejoiceth not in iniquity, but rejoiceth in the truth; Beareth all things, believeth all things, hopeth all things, endureth all things.', '1 Corinthians 13:4-7'],
+    ['Two are better than one; because they have a good reward for their labour. For if they fall, the one will lift up his fellow: but woe to him that is alone when he falleth; for he hath not another to help him up.', 'Ecclesiastes 4:9-10'],
     ['And let us not be weary in well doing: for in due season we shall reap, if we faint not.', 'Galatians 6:9'],
-    ['Ye are the light of the world. A city that is set on an hill cannot be hid.', 'Matthew 5:14'],
-    ['God is our refuge and strength, a very present help in trouble.', 'Psalm 46:1'],
-    ['Draw nigh to God, and he will draw nigh to you.', 'James 4:8'],
-    ['Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.', 'Isaiah 26:3'],
+    ['A soft answer turneth away wrath: but grievous words stir up anger.', 'Proverbs 15:1'],
+    ['Therefore all things whatsoever ye would that men should do to you, do ye even so to them: for this is the law and the prophets.', 'Matthew 7:12'],
+    ['This is the day which the LORD hath made; we will rejoice and be glad in it.', 'Psalm 118:24'],
+    ['Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.', 'Joshua 1:9'],
+    ['There is no fear in love; but perfect love casteth out fear: because fear hath torment. He that feareth is not made perfect in love.', '1 John 4:18'],
+    ['Be not overcome of evil, but overcome evil with good.', 'Romans 12:21'],
+    ['Iron sharpeneth iron; so a man sharpeneth the countenance of his friend.', 'Proverbs 27:17'],
+    ['He hath shewed thee, O man, what is good; and what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?', 'Micah 6:8'],
+    ['But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, Meekness, temperance: against such there is no law.', 'Galatians 5:22-23'],
+    ['Finally, brethren, whatsoever things are true, whatsoever things are honest, whatsoever things are just, whatsoever things are pure, whatsoever things are lovely, whatsoever things are of good report; if there be any virtue, and if there be any praise, think on these things.', 'Philippians 4:8'],
+    ['If it be possible, as much as lieth in you, live peaceably with all men.', 'Romans 12:18'],
+    ['Pleasant words are as an honeycomb, sweet to the soul, and health to the bones.', 'Proverbs 16:24'],
+    ['And above all things have fervent charity among yourselves: for charity shall cover the multitude of sins.', '1 Peter 4:8'],
+    ['Wherefore, my beloved brethren, let every man be swift to hear, slow to speak, slow to wrath: For the wrath of man worketh not the righteousness of God.', 'James 1:19-20'],
+    ['Come unto me, all ye that labour and are heavy laden, and I will give you rest.', 'Matthew 11:28'],
+    ['Bear ye one another’s burdens, and so fulfil the law of Christ.', 'Galatians 6:2'],
+    ['Behold, how good and how pleasant it is for brethren to dwell together in unity!', 'Psalm 133:1'],
+    ['Wherefore comfort yourselves together, and edify one another, even as also ye do.', '1 Thessalonians 5:11'],
+    ['The LORD bless thee, and keep thee: The LORD make his face shine upon thee, and be gracious unto thee: The LORD lift up his countenance upon thee, and give thee peace.', 'Numbers 6:24-26'],
     ['And now abideth faith, hope, charity, these three; but the greatest of these is charity.', '1 Corinthians 13:13'],
-    ['But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.', 'Isaiah 40:31'],
-    ['Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new.', '2 Corinthians 5:17'],
-    ['Be still, and know that I am God.', 'Psalm 46:10'],
-    ['And whatsoever ye do, do it heartily, as to the Lord, and not unto men.', 'Colossians 3:23'],
-    ['Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you.', 'John 14:27'],
-    ['O give thanks unto the LORD; for he is good: for his mercy endureth for ever.', 'Psalm 136:1'],
-    ['But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.', 'Matthew 6:33'],
-    ['For whosoever shall call upon the name of the Lord shall be saved.', 'Romans 10:13']
+    ['Heaviness in the heart of man maketh it stoop: but a good word maketh it glad.', 'Proverbs 12:25']
   ];
   function verseOfTheDay() {
     const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
