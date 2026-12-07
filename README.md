@@ -34,7 +34,8 @@ Static site, no build. Hosted on GitHub Pages.
 - Live status, stream title and game: decapi.me (public, no key). The sign in the hero reads "is in" while he is
   live and "is out" while he is not.
 - The next-stream countdown comes from `schedule` in `config.js` and is shown in the visitor's own time zone.
-- Verse of the day: King James Version (public domain), one per day of the month.
+- Verse of the day: King James Version (public domain), whole verses, word for word, 31 in rotation. They are
+  chosen to lead with love: kindness, friendship, peace, joy and courage.
 - No cookies of our own, no browser storage, no analytics. Fonts are served from this site.
 
 ## The look
@@ -52,6 +53,8 @@ to the font files in `assets/fonts/`.
 ## Rules
 
 - Family friendly, positive voice, no drama.
+- The site points people to his stream. It carries no ministry content of its own: no mission taglines, no
+  pastor or ministry panels, no sermon links. Bible verses and his own words are fine.
 - Never his avatars or photos, and never a copy of his own logo.
 - The YouTube and Instagram links are the clip accounts, never his own. Every other link sends people to him.
 - One name, one site. Nothing here names or links any other name he has streamed under.
