@@ -7,6 +7,9 @@ Static site, no build. Hosted on GitHub Pages.
 - `assets/config.js` is the one place for channel facts: his Twitch name and account number, the clips YouTube
   and Instagram links, his own TikTok, X, Discord and tip links, the stream schedule, and `clipTimes` (when new
   clips usually go up, in plain words). An empty value hides its button, tile or line.
+- After changing a file in `assets/` (the stylesheets, `config.js` or `app.js`), change the `?v=` after its
+  name in `index.html`, `privacy.html` and `terms.html` (today `?v=20261207b`). GitHub Pages lets a browser keep
+  a file for up to 10 minutes, and a new `?v=` makes it fetch the new one at once.
 - This site is about one name only. `twitchId` is the account number behind the Twitch name, and it never
   changes. The page asks decapi.me whether the name still belongs to that number. If the channel stops using
   the name, the site goes quiet by itself: the player, the countdown and every link to Twitch and to
