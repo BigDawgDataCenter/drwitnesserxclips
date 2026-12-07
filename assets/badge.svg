@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<!-- The X mark, drawn for this site: a steel blade behind an ember blade. Not his logo, not an avatar. -->
+<defs>
+<linearGradient id="e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc64d"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#d93f06"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#cfd3da"/><stop offset="1" stop-color="#8c919b"/></linearGradient>
+</defs>
+<rect width="100" height="100" rx="18" fill="#0b0b0d"/>
+<g transform="translate(50 50) skewX(-8) translate(-50 -50)">
+<polygon points="17,13 36.5,13 83,87 63.5,87" fill="url(#s)"/>
+<polygon points="63.5,13 83,13 36.5,87 17,87" fill="#0b0b0d" stroke="#0b0b0d" stroke-width="4"/>
+<polygon points="63.5,13 83,13 36.5,87 17,87" fill="url(#e)"/>
+</g>
+</svg>

@@ -1,0 +1,27 @@
+// The one place to change channel facts. Nothing here needs a rebuild.
+window.DOC = {
+  // His Twitch channel under this name, and the account number behind it. The number never changes.
+  // The page checks that the name still belongs to the number. If the channel stops using this name,
+  // the site goes quiet by itself: no player, no chat, no Twitch or social links, only the clips.
+  // It wakes up by itself when the channel uses the name again. Nothing to edit either way.
+  twitch: 'drwitnesserx',
+  twitchId: '506265929',
+
+  // Where the clips go. These are OUR clip accounts, never his own YouTube or Instagram.
+  // Leave clipsInstagram empty until Reels are live: its button and tile stay hidden while it is empty.
+  clipsYouTube: 'https://www.youtube.com/@DrWitnesserXClips',
+  clipsInstagram: '',
+
+  // His own channels. An empty value hides that button or tile.
+  tiktok: 'https://www.tiktok.com/@drwitnesserx',
+  x: 'https://x.com/DrWitnesserX',
+  discord: 'https://discord.gg/wstmhCj7mA',
+  tip: '',
+
+  // Stream schedule from his own profiles (December 2026): Monday to Friday, 9 AM Eastern.
+  // `label` is the wording shown on the page; change it together with the hour.
+  schedule: { days: [1, 2, 3, 4, 5], hour: 9, minute: 0, tz: 'America/New_York', label: 'Mon to Fri, 9 AM ET' },
+
+  // The clips board: { "clips": [ { "id": "<11-char YouTube id>", "title": "...", "game": "Fortnite", "date": "2026-12-07" } ] }
+  clipsFeed: 'clips.json'
+};

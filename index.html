@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr.Witnesser X Clips</title>
+<meta name="description" content="The best moments from Dr.Witnesser X's streams. Bringing the Gospel to Gamers. Watch live on Twitch, Monday to Friday at 9 AM Eastern.">
+<meta property="og:title" content="Dr.Witnesser X Clips">
+<meta property="og:description" content="Clips from Dr.Witnesser X. Live on Twitch Mon to Fri, 9 AM ET.">
+<meta property="og:image" content="https://witnesser.bigdaddydatacenter.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://witnesser.bigdaddydatacenter.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="canonical" href="https://witnesser.bigdaddydatacenter.com/">
+<link rel="icon" href="assets/badge.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/kanit-italic-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#live">Skip to the live stream</a>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Dr.Witnesser X Clips, home">
+    <svg class="brand-x" viewBox="0 0 100 100" aria-hidden="true"><use href="#x"/></svg>
+    <span class="brand-name"><b>Dr.</b>Witnesser X</span>
+    <span class="plate plate-s"><span>Clips</span></span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#live" data-awake>Live</a><a href="#clips">Clips</a><a href="#verse">Verse</a><a href="#follow">Follow</a>
+  </nav>
+  <a class="status" id="status" data-twitch target="_blank" rel="noopener"><i></i><span>Twitch</span></a>
+</header>
+
+<main id="top">
+  <!-- HERO: the sign on the door. "Is in" while he is live, "is out" while he is not. -->
+  <section class="hero">
+    <svg class="hero-x" viewBox="0 0 100 100" aria-hidden="true"><use href="#x"/></svg>
+    <div class="hero-in">
+      <p class="eyebrow"><span class="slash" aria-hidden="true"></span>Clips from Dr.Witnesser X</p>
+      <h1>The Doc <span class="state" id="doc-state">is on Twitch</span></h1>
+      <p class="lede" id="lede">Bringing the Gospel to Gamers. Live on Twitch, Monday to Friday at 9 AM Eastern.</p>
+      <div class="cta">
+        <a class="btn btn-ember" id="hero-live" data-twitch data-awake target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-twitch"/></svg><b>Watch on Twitch</b></span></a>
+        <a class="btn" href="#clips"><span><b>See the clips</b></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE: player and chat -->
+  <section id="live" class="live" data-awake>
+    <div class="head">
+      <h2><span class="slash" aria-hidden="true"></span>Live</h2>
+      <p id="live-sub">The stream plays right here. Open Twitch to follow and chat.</p>
+    </div>
+    <div class="live-grid">
+      <div class="screen">
+        <div class="player" id="player"><p class="loading">Loading the stream…</p></div>
+      </div>
+      <aside class="side">
+        <div class="chat" id="chat"></div>
+        <div class="next cut">
+          <span class="label" id="next-label">Next stream</span>
+          <b id="next-time">Mon to Fri, 9 AM ET</b>
+          <div class="countdown" id="countdown" aria-live="polite"></div>
+        </div>
+      </aside>
+    </div>
+    <div class="live-acts">
+      <a class="btn btn-ember" data-twitch target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-twitch"/></svg><b>Follow on Twitch</b></span></a>
+      <a class="btn" data-twitch="schedule" target="_blank" rel="noopener"><span><b>Full schedule</b></span></a>
+      <a class="btn" href="https://discord.gg/wstmhCj7mA" data-link="discord" data-awake target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-discord"/></svg><b>Discord</b></span></a>
+    </div>
+  </section>
+
+  <!-- CLIPS: newest Shorts from the clips channel -->
+  <section id="clips" class="clips">
+    <div class="head">
+      <h2><span class="slash" aria-hidden="true"></span>Fresh cuts</h2>
+      <p>The newest clips from the stream.</p>
+    </div>
+    <div class="filters" id="filters" role="tablist" aria-label="Filter clips"></div>
+    <div class="reel" id="reel"></div>
+    <div class="reel-empty cut" id="reel-empty" hidden>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#x"/></svg>
+      <div><b>No clips up yet</b><p>The first ones are on the way.</p></div>
+    </div>
+    <div class="clips-acts">
+      <a class="btn" id="yt-link" href="https://www.youtube.com/@DrWitnesserXClips" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-yt"/></svg><b>All clips on YouTube</b></span></a>
+      <a class="btn" id="ig-link" href="#" target="_blank" rel="noopener" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg><b>Clips on Instagram</b></span></a>
+    </div>
+  </section>
+
+  <!-- VERSE: one verse a day -->
+  <section id="verse" class="verse">
+    <div class="verse-in">
+      <span class="label">Verse of the day</span>
+      <blockquote id="verse-text"><p></p><cite></cite></blockquote>
+    </div>
+  </section>
+
+  <!-- FOLLOW: where to find him, and where the clips go -->
+  <section id="follow" class="follow">
+    <div class="head">
+      <h2><span class="slash" aria-hidden="true"></span><span id="follow-title">Find the Doc</span></h2>
+      <p id="follow-sub">His own channels, and where these clips go.</p>
+    </div>
+    <div class="tiles">
+      <a class="tile cut tile-wide t-twitch" data-twitch data-awake target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-twitch"/></svg><span><b>Twitch</b><small>Live <span data-sched>Mon to Fri, 9 AM ET</span></small></span><em>Follow</em></a>
+      <a class="tile cut t-yt" href="https://www.youtube.com/@DrWitnesserXClips" data-link="clipsYouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-yt"/></svg><span><b>YouTube</b><small>The clips channel</small></span><em>Watch</em></a>
+      <a class="tile cut t-ig" href="#" data-link="clipsInstagram" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg><span><b>Instagram</b><small>Clips as Reels</small></span><em>Watch</em></a>
+      <a class="tile cut t-tt" href="https://www.tiktok.com/@drwitnesserx" data-link="tiktok" data-awake target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tt"/></svg><span><b>TikTok</b><small>@drwitnesserx</small></span><em>Follow</em></a>
+      <a class="tile cut t-x" href="https://x.com/DrWitnesserX" data-link="x" data-awake target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg><span><b>X</b><small>@DrWitnesserX</small></span><em>Follow</em></a>
+      <a class="tile cut t-dc" href="https://discord.gg/wstmhCj7mA" data-link="discord" data-awake target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-discord"/></svg><span><b>Discord</b><small>The community</small></span><em>Join</em></a>
+      <a class="tile cut t-tip" href="#" data-link="tip" data-awake target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg><span><b>Support</b><small>Tips go straight to him</small></span><em>Tip</em></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <svg class="foot-x" viewBox="0 0 100 100" aria-hidden="true"><use href="#x"/></svg>
+  <p>Fan clip channel for <a data-twitch target="_blank" rel="noopener">Dr.Witnesser X</a>. Clips are family friendly.</p>
+  <p class="small">Stream, name and footage belong to Dr.Witnesser X. Something here you want changed or taken down? It comes down the same day: <a href="mailto:drwitnesserxclips@gmail.com?subject=Dr.Witnesser%20X%20Clips">email the clips team</a> at drwitnesserxclips@gmail.com.</p>
+  <p class="small"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+</footer>
+
+<!-- Icons and the X mark (drawn for this site; no avatars, not his logo) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-ember" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc64d"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#d93f06"/></linearGradient>
+    <linearGradient id="g-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#cfd3da"/><stop offset="1" stop-color="#8c919b"/></linearGradient>
+    <symbol id="x" viewBox="0 0 100 100">
+      <g transform="translate(50 50) skewX(-8) translate(-50 -50)">
+        <polygon points="15,11 34.5,11 85,89 65.5,89" fill="url(#g-steel)"/>
+        <polygon points="65.5,11 85,11 34.5,89 15,89" fill="#0b0b0d" stroke="#0b0b0d" stroke-width="3.6"/>
+        <polygon points="65.5,11 85,11 34.5,89 15,89" fill="url(#g-ember)"/>
+      </g>
+    </symbol>
+    <symbol id="i-twitch" viewBox="0 0 24 24"><path fill="currentColor" d="M4.3 3 3 6.4v13.1h4.5V22h2.6l2.4-2.5h3.7l4.8-4.9V3H4.3zm15.1 10.9-2.8 2.9h-4.5l-2.4 2.4v-2.4H5.9V4.8h13.5v9.1zM16.6 8v4.9h-1.7V8h1.7zm-4.5 0v4.9h-1.7V8h1.7z"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm6-7.9a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1zM21.9 8.2a5.4 5.4 0 0 0-1.5-3.9 5.4 5.4 0 0 0-3.9-1.5C15 2.7 9 2.7 7.5 2.8a5.4 5.4 0 0 0-3.9 1.5 5.4 5.4 0 0 0-1.5 3.9C2 9.7 2 15.3 2.1 16.8a5.4 5.4 0 0 0 1.5 3.9 5.4 5.4 0 0 0 3.9 1.5c1.5.1 7.5.1 9 0a5.4 5.4 0 0 0 3.9-1.5 5.4 5.4 0 0 0 1.5-3.9c.1-1.5.1-7.1 0-8.6zm-2 10.4a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-6.2.4s-5 .1-6.2-.4a3 3 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-6.6s-.1-5.4.4-6.6a3 3 0 0 1 1.7-1.7C5 3.2 7.8 3.3 10 3.3s5-.1 6.2.4a3 3 0 0 1 1.7 1.7c.5 1.2.4 4 .4 6.6s.1 5.4-.4 6.6z"/></symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.8a5.7 5.7 0 1 0 4.9 5.6V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.3 4.7H5.5l11.2 14.5z"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1A19.9 19.9 0 0 0 6.3 21l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 11.9 0l.5.4a12.9 12.9 0 0 1-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.5-13.6zM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2 0 3.3 1 4.1 2.2l1.3 1.8 1.3-1.8c.8-1.2 2.1-2.2 4.1-2.2 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></symbol>
+  </defs>
+</svg>
+
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
