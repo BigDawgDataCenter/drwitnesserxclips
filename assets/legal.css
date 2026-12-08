@@ -1,7 +1,6 @@
 /* The plain-words pages: privacy and terms. Loads after style.css and reuses its colours and lettering.
    Same room, lights low: the words sit on the dark wall, the headings are marked in grease pencil. */
 .legal-page .status { margin-left: auto; color: var(--text); }
-.legal-page .status:hover { border-color: var(--ember); background: rgba(255, 122, 26, .12); }
 
 .legal { max-width: 800px; margin: 0 auto; padding: clamp(44px, 7vw, 80px) clamp(18px, 4vw, 30px) 84px; }
 .legal .eyebrow { margin: 0 0 20px; }
@@ -16,7 +15,10 @@
 .legal li::before { content: ""; position: absolute; left: 2px; top: .68em; width: 10px; height: 3px; border-radius: 2px; background: var(--ember); transform: rotate(-8deg); }
 .legal b { color: var(--text); font-weight: 700; }
 .legal a { color: var(--amber); text-underline-offset: 3px; }
-.legal a:hover { color: #fff; }
 .legal code { font: 500 .86em/1.4 var(--mono); color: #b9c6d2; word-break: break-all; }
 .legal-page .foot { padding-top: 30px; }
+@media (hover: hover) {
+  .legal-page .status:hover { border-color: var(--ember); background: rgba(255, 122, 26, .12); }
+  .legal a:hover { color: #fff; }
+}
 @media (max-width: 520px) { .legal-page .status .wide { display: none; } }
