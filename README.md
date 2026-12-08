@@ -8,7 +8,7 @@ Static site, no build. Hosted on GitHub Pages.
   and Instagram links, his own TikTok, X, Discord and tip links, the stream schedule, and `clipTimes` (when new
   clips usually go up, in plain words). An empty value hides its button, tile or line.
 - After changing a file in `assets/` (the stylesheets, `config.js` or `app.js`), change the `?v=` after its
-  name in `index.html`, `privacy.html` and `terms.html` (today `?v=20261207b`). GitHub Pages lets a browser keep
+  name in `index.html`, `privacy.html` and `terms.html` (today `?v=20261208`). GitHub Pages lets a browser keep
   a file for up to 10 minutes, and a new `?v=` makes it fetch the new one at once.
 - This site is about one name only. `twitchId` is the account number behind the Twitch name, and it never
   changes. The page asks decapi.me whether the name still belongs to that number. If the channel stops using
@@ -39,7 +39,8 @@ Static site, no build. Hosted on GitHub Pages.
   sign on the third film reads IN while he is live and OUT while he is not, with a ring round the true word.
 - The film wall shows the newest 12 clips. A film is blue until it develops into full colour: under the mouse,
   or as it scrolls into view on a touch screen. The newest one is already developed. The strip of film taped to
-  the viewer shows the three newest.
+  the viewer shows the three newest. On a phone the films sit two a row, and a clip that is playing takes the
+  whole row, because YouTube's player has to be at least 200 x 200.
 - The light switch under the viewer turns the room lights off: the glass goes dark, the films glow and the clips
   show in their own colours. Nothing is stored; the page always opens with the lights on.
 - The next-stream countdown comes from `schedule` in `config.js` and is shown in the visitor's own time zone.

@@ -62,7 +62,8 @@ body.lights-off {
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; scroll-padding-top: 78px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 78px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a, button { -webkit-tap-highlight-color: transparent; }
 body { margin: 0; min-height: 100vh; color: var(--text); font: 500 17px/1.55 var(--ui); background: var(--room); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 /* The wall: the viewer's light spills on it from the top, and it has a little grain. */
 body::before { content: ""; position: fixed; inset: 0; z-index: -2; background: radial-gradient(70% 46% at 50% 0%, rgba(var(--glow), .13), transparent 72%), linear-gradient(180deg, #0b131b 0%, #05080c 62%); }
@@ -80,7 +81,6 @@ img, svg { max-width: 100%; }
 
 /* ---------- Buttons: chunky, like the keys on a piece of equipment ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 18px; border: 1px solid #3b4857; border-radius: 10px; font: 700 14px/1 var(--ui); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--text); background: linear-gradient(180deg, #2a3541, #171e26); box-shadow: 0 4px 0 #070a0e, 0 10px 22px rgba(0, 0, 0, .4); cursor: pointer; transition: transform .08s, box-shadow .08s, filter .15s; }
-.btn:hover { filter: brightness(1.16); }
 .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #070a0e, 0 4px 10px rgba(0, 0, 0, .4); }
 .btn svg { flex: none; width: 18px; height: 18px; }
 .btn b { font-weight: 700; }
@@ -91,17 +91,18 @@ img, svg { max-width: 100%; }
 a.btn:not([href]) { display: none; }
 
 /* ---------- Top bar ---------- */
-.top { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 16px; padding: 10px var(--pad); background: rgba(5, 8, 12, .8); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-.brand { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--text); text-decoration: none; }
+.top { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 16px; padding: 3px var(--pad); background: rgba(5, 8, 12, .8); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 44px; color: var(--text); text-decoration: none; }
 .brand-x { flex: none; width: 34px; height: 34px; }
 .brand-name { font: 900 italic 22px/1 var(--display); letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; }
 .brand-name b { color: var(--ember); font-weight: 900; }
 .nav { display: flex; gap: 2px; margin-left: auto; }
 .nav a { padding: 9px 12px; border-radius: 6px; font: 700 13px/1 var(--ui); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
-.nav a:hover { color: var(--text); background: rgba(255, 255, 255, .06); }
 .status { display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; font: 700 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; white-space: nowrap; color: var(--text); }
 .status i { width: 9px; height: 9px; border-radius: 50%; background: #5d6b78; }
-a.status[href]:hover { border-color: var(--ember); background: rgba(255, 122, 26, .12); }
+/* the pill stays small; a finger gets a 44px target */
+.status { position: relative; }
+.status::after { content: ""; position: absolute; inset: -8px -4px; }
 .is-live .status { border-color: rgba(255, 80, 60, .65); }
 .is-live .status i { background: #ff3b30; animation: ping 1.6s ease-out infinite; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, .7); } 100% { box-shadow: 0 0 0 9px rgba(255, 59, 48, 0); } }
@@ -147,7 +148,6 @@ h1 .marked svg { position: absolute; left: -3%; bottom: -.2em; width: 106%; heig
 h1 .marked path { fill: none; stroke: var(--note); stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: url(#wax); }
 .film-sub { position: relative; max-width: 24ch; margin: 26px 0 0; font: 500 16px/1.4 var(--ui); color: var(--bone-2); }
 .strip { position: relative; display: inline-flex; align-items: center; align-self: flex-start; gap: 8px; margin-top: 16px; padding: 8px 12px 7px; border-radius: 2px; font: 700 13px/1 var(--mono); letter-spacing: .03em; text-decoration: none; color: var(--on-ember); background: linear-gradient(180deg, #ff9d42, #ff7a1a 55%, #ea6210); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -2px 0 rgba(0, 0, 0, .22), 0 4px 10px rgba(0, 0, 0, .5); transform: rotate(-1.2deg); transition: transform .15s; }
-.strip:hover { transform: rotate(0) scale(1.04); }
 .strip svg { width: 16px; height: 16px; }
 .strip b { font-weight: 700; }
 
@@ -168,8 +168,6 @@ h1 .marked path { fill: none; stroke: var(--note); stroke-width: 5; stroke-linec
 .x-spring { fill: none; stroke: var(--bone); stroke-width: 2; stroke-opacity: .95; stroke-linejoin: round; }
 .x-screw circle { fill: var(--bone); fill-opacity: .8; }
 .stick { transition: translate .25s cubic-bezier(.3, 1.6, .5, 1); }
-.pad:hover .stick-r { translate: 5px -4px; }
-.pad:hover .stick-l { translate: -4px 3px; }
 .note path { fill: none; stroke: var(--note); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
 .note .heart { stroke-width: 3; }
 .note text { font: 400 31px/1 var(--pencil); fill: var(--note); }
@@ -178,7 +176,7 @@ h1 .marked path { fill: none; stroke: var(--note); stroke-width: 5; stroke-linec
 /* under it, a strip of 35 mm film taped to the glass: the newest clips. The sprocket holes show the glass. */
 .pane-b { gap: 14px; }
 .neg { --hole: var(--lit-1); position: relative; display: block; margin: auto 2px 0; padding: 15px 9px 22px; border-radius: 2px; text-decoration: none; background: linear-gradient(180deg, #1c1410, #0d0907); box-shadow: 0 0 0 1px rgba(255, 190, 120, .16), 0 8px 18px rgba(10, 50, 90, .4); transform: rotate(-1.6deg); transition: transform .2s; }
-.neg:hover, .neg:focus-visible { transform: rotate(0) scale(1.02); }
+.neg:focus-visible { transform: rotate(0) scale(1.02); }
 .neg::before, .neg::after { content: ""; position: absolute; left: 7px; right: 7px; height: 7px; background: var(--hole); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='7'%3E%3Crect x='3' width='9' height='7' rx='1.6'/%3E%3C/svg%3E") 0 0 / 15px 7px repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='7'%3E%3Crect x='3' width='9' height='7' rx='1.6'/%3E%3C/svg%3E") 0 0 / 15px 7px repeat-x; }
 .neg::before { top: 4px; }
 .neg::after { bottom: 4px; }
@@ -186,7 +184,7 @@ h1 .marked path { fill: none; stroke: var(--note); stroke-width: 5; stroke-linec
 .neg-frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
 .fr { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 1.5px; background: radial-gradient(90% 90% at 50% 45%, #2b2119, #120d0a); }
 .fr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; filter: grayscale(1) contrast(1.3) brightness(.92) sepia(1) hue-rotate(165deg) saturate(2.3); transition: filter .8s ease; }
-.neg:hover .fr img, .neg:focus-visible .fr img, body.lights-off .fr img { filter: none; }
+.neg:focus-visible .fr img, body.lights-off .fr img { filter: none; }
 .neg-edge { position: absolute; left: 12px; right: 12px; bottom: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; font: 700 7px/1 var(--mono); letter-spacing: .14em; color: #e0a12a; opacity: .85; }
 .neg-edge i { font-style: normal; white-space: nowrap; }
 .neg-edge i:first-child { position: absolute; right: 0; bottom: 0; }
@@ -268,7 +266,6 @@ body.strike .pane-c { animation-delay: .22s; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
 .filters:empty { display: none; }
 .chip { padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; background: none; font: 700 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); cursor: pointer; }
-.chip:hover { color: var(--text); }
 .chip.on { color: var(--on-ember); border-color: var(--ember); background: var(--ember); }
 .reel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
 .clip { display: flex; flex-direction: column; min-width: 0; }
@@ -280,14 +277,13 @@ body.strike .pane-c { animation-delay: .22s; }
 /* an undeveloped film is blue and bright where the picture is bright; it develops into full colour */
 .clip-shot img { object-fit: cover; filter: grayscale(1) contrast(1.3) brightness(.92) sepia(1) hue-rotate(165deg) saturate(2.3); transition: filter .8s ease; }
 .clip-shot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(120% 90% at 50% 40%, rgba(4, 14, 24, 0) 45%, rgba(4, 14, 24, .62)); pointer-events: none; transition: opacity .8s ease; }
-.clip-shot:hover img, .clip-shot:focus-visible img, .clip-shot.developed img, body.lights-off .clip-shot img { filter: none; }
-.clip-shot:hover::after, .clip-shot:focus-visible::after, .clip-shot.developed::after, body.lights-off .clip-shot::after { opacity: .3; }
+.clip-shot:focus-visible img, .clip-shot.developed img, body.lights-off .clip-shot img { filter: none; }
+.clip-shot:focus-visible::after, .clip-shot.developed::after, body.lights-off .clip-shot::after { opacity: .3; }
 .clip-shot.playing { cursor: default; background: #000; }
 .clip-shot.playing::after { display: none; }
 .clip-tag { position: absolute; z-index: 2; left: 8px; top: 10px; padding: 4px 6px 3px; border: 1px solid var(--bone-3); border-radius: 3px; font: 700 10px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--bone); background: rgba(5, 15, 26, .72); }
 .clip-play { position: absolute; z-index: 2; right: 10px; bottom: 10px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: var(--on-ember); background: var(--grad); box-shadow: 0 3px 0 #9c3605, 0 8px 18px rgba(0, 0, 0, .5); transition: transform .15s; }
 .clip-play svg { width: 22px; height: 22px; margin-left: 2px; }
-.clip-shot:hover .clip-play { transform: scale(1.1); }
 .clip-shot.blank { display: grid; place-items: center; cursor: default; background: linear-gradient(180deg, var(--film-1), var(--film-2)); }
 .clip-shot.blank::after { display: none; }
 .dev { font: 700 11px/1 var(--mono); letter-spacing: .3em; text-transform: uppercase; color: var(--bone-3); animation: breathe 2.4s ease-in-out infinite; }
@@ -296,7 +292,6 @@ body.strike .pane-c { animation-delay: .22s; }
 .clip-meta { margin: 0 2px; font: 500 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .clip-acts { display: flex; gap: 16px; margin: 10px 2px 0; }
 .clip-acts a, .clip-acts button { padding: 4px 0; border: 0; background: none; font: 700 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: var(--amber); cursor: pointer; }
-.clip-acts a:hover, .clip-acts button:hover { color: #fff; }
 .clip-next .clip-title { color: var(--muted); }
 .reel-empty { display: flex; align-items: center; gap: 18px; padding: 26px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); }
 .reel-empty svg { flex: none; width: 54px; height: 54px; }
@@ -326,14 +321,11 @@ body.lights-off .rx, body.lights-off .hours { filter: brightness(.55); }
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .tile { --c: var(--ember); position: relative; display: flex; align-items: center; gap: 14px; min-width: 0; padding: 18px 18px 18px 28px; overflow: hidden; border: 1px solid #222c37; border-radius: 12px; text-decoration: none; color: var(--text); background: linear-gradient(180deg, #151c24, #0d1319); transition: transform .15s, border-color .15s, box-shadow .15s; }
 .tile::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--c); transition: width .15s; }
-.tile:hover { border-color: var(--c); box-shadow: 0 14px 30px rgba(0, 0, 0, .5); transform: translateY(-3px); }
-.tile:hover::before { width: 13px; }
 .tile svg { flex: none; width: 30px; height: 30px; color: var(--c); }
 .tile > span { display: grid; gap: 3px; min-width: 0; }
 .tile b { font: 700 18px/1.1 var(--ui); }
 .tile small { font: 500 12px/1.3 var(--mono); letter-spacing: .03em; color: var(--muted); }
 .tile em { margin-left: auto; font: 700 11px/1 var(--mono); font-style: normal; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
-.tile:hover em { color: var(--c); }
 .tile-wide { grid-column: span 2; }
 .t-twitch { --c: #a970ff; }
 .t-yt { --c: #ff4343; }
@@ -347,9 +339,38 @@ body.lights-off .rx, body.lights-off .hours { filter: brightness(.55); }
 .foot-x { display: block; width: 44px; height: 44px; margin: 0 auto 12px; }
 .foot p { margin: 0 0 10px; }
 .foot .small { font-size: 14px; }
+.foot .legal-links a { display: inline-block; padding: 12px 8px; }
 .foot a { color: var(--amber); text-underline-offset: 3px; }
-.foot a:hover { color: #fff; }
 .foot a:not([href]) { color: inherit; text-decoration: none; }
+
+/* ---------- Hover and press ----------
+   Lifts, glows and developing under the mouse need a mouse: on a touch screen a hover sticks after the tap
+   (films develop as they scroll into view there instead). A press shows everywhere. */
+@media (hover: hover) {
+  .btn:hover { filter: brightness(1.16); }
+  .nav a:hover { color: var(--text); background: rgba(255, 255, 255, .06); }
+  a.status[href]:hover { border-color: var(--ember); background: rgba(255, 122, 26, .12); }
+  .strip:hover { transform: rotate(0) scale(1.04); }
+  .pad:hover .stick-r { translate: 5px -4px; }
+  .pad:hover .stick-l { translate: -4px 3px; }
+  .neg:hover { transform: rotate(0) scale(1.02); }
+  .neg:hover .fr img { filter: none; }
+  .chip:hover { color: var(--text); }
+  .clip-shot:hover img { filter: none; }
+  .clip-shot:hover::after { opacity: .3; }
+  .clip-shot:hover .clip-play { transform: scale(1.1); }
+  .clip-acts a:hover, .clip-acts button:hover { color: #fff; }
+  .tile:hover { border-color: var(--c); box-shadow: 0 14px 30px rgba(0, 0, 0, .5); transform: translateY(-3px); }
+  .tile:hover::before { width: 13px; }
+  .tile:hover em { color: var(--c); }
+  .foot a:hover { color: #fff; }
+}
+.strip:active { transform: rotate(0) scale(.97); }
+.clip-shot:active .clip-play { transform: scale(.92); }
+.clip-acts a:active, .clip-acts button:active { color: #fff; }
+.chip:active { color: var(--text); }
+.tile:active { border-color: var(--c); transform: scale(.98); }
+.tile:active em { color: var(--c); }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1020px) {
@@ -386,6 +407,19 @@ body.lights-off .rx, body.lights-off .hours { filter: brightness(.55); }
   .tiles { grid-template-columns: 1fr; }
   .tile-wide { grid-column: auto; }
   .rack-acts .btn { flex: 1 1 auto; }
+  /* thumb-size targets */
+  .btn { min-height: 44px; }
+  .strip { min-height: 44px; padding: 10px 14px 9px; }
+  .clip-acts { margin-top: 2px; }
+  .clip-acts a, .clip-acts button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; margin: 0 -8px; }
+  .countdown small { font-size: 11px; }
+  .tile em { font-size: 12px; }
+  /* A clip that is playing takes the whole row: two a row, YouTube's player would be under the 200 x 200 it
+     needs. The films after it close up behind it. */
+  .reel { grid-auto-flow: row dense; }
+  .clip.playing { grid-column: 1 / -1; align-items: center; text-align: center; }
+  .clip.playing .clip-film { width: min(100%, 340px); }
+  .clip.playing .clip-acts { justify-content: center; }
 }
 @media (max-width: 380px) {
   .top { gap: 8px; }
@@ -393,7 +427,7 @@ body.lights-off .rx, body.lights-off .hours { filter: brightness(.55); }
   .brand .tape { display: none; }
   .brand-x { width: 28px; height: 28px; }
   .brand-name { font-size: 16px; }
-  .status { gap: 6px; padding: 8px 9px; font-size: 10px; letter-spacing: .06em; }
+  .status { gap: 6px; padding: 8px 9px; font-size: 11px; letter-spacing: .04em; }
   .desk-links .btn-quiet { display: none; }
 }
 

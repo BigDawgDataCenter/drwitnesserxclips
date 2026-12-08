@@ -271,7 +271,13 @@
     const play = e.target.closest('[data-play]');
     if (play) {
       // The video only loads once someone presses play, and from YouTube's privacy-enhanced address.
+      const clip = play.closest('.clip');
       play.outerHTML = '<div class="clip-shot playing"><iframe title="Clip" allow="autoplay; fullscreen" allowfullscreen src="https://www.youtube-nocookie.com/embed/' + play.dataset.play + '?autoplay=1&playsinline=1&rel=0"></iframe></div>';
+      // On a phone the clip now takes the whole row (style.css): bring the player into view.
+      if (clip) {
+        clip.classList.add('playing');
+        if (window.matchMedia && matchMedia('(max-width: 700px)').matches) clip.querySelector('.clip-shot').scrollIntoView({ block: 'center' });
+      }
       return;
     }
     const sh = e.target.closest('[data-share]');
