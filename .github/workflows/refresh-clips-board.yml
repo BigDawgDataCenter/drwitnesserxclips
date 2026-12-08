@@ -3,13 +3,21 @@
 # The channel's public feed already lists every public upload, so this job reads it with this repository's own
 # built-in token and nothing else needs write access here. tools/refresh-clips-board.py has the rules.
 #
-# GitHub starts scheduled jobs late when it is busy, so a new clip can take an hour or more to appear. "Run
-# workflow" on the Actions tab refreshes the board right away.
+# GitHub starts scheduled jobs late when it is busy, and for this repository its timer had not fired once by
+# Dec 7, 2026 (nor the sweep job's). So the board also refreshes on the "sweep-later" event that the streamer's
+# machine sends before each Instagram post, about 20 minutes after each YouTube upload, and once more when the
+# clean-up run that event starts has finished (about 30 minutes later), in case the channel feed was slow to
+# list the new upload. "Run workflow" on the Actions tab, or a "clips-board" event, refreshes the board at once.
 name: Refresh the clips board
 
 on:
   schedule:
     - cron: '20 * * * *'
+  repository_dispatch:
+    types: [sweep-later, clips-board]   # sweep-later: see sweep-temporary-files.yml; clips-board: a refresh on its own
+  workflow_run:
+    workflows: [Sweep temporary files]   # the second look; the job's "if" keeps it to runs an upload started
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -21,6 +29,7 @@ concurrency:
 
 jobs:
   refresh:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'repository_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
