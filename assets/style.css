@@ -330,6 +330,7 @@ body.lights-off .rx, body.lights-off .hours { filter: brightness(.55); }
 .t-twitch { --c: #a970ff; }
 .t-yt { --c: #ff4343; }
 .t-ig { --c: #ff5fa2; }
+.t-fb { --c: #4b93ff; }
 .t-tt { --c: #25f4ee; }
 .t-x { --c: #e7eef4; }
 .t-dc { --c: #7b88ff; }
