@@ -16,6 +16,8 @@ window.DOC = {
   // An empty clipsInstagram hides its button and tile. Reels are live since Dec 7 2026.
   clipsYouTube: 'https://www.youtube.com/@DrWitnesserXClips',
   clipsInstagram: 'https://www.instagram.com/drwitnesserxclips/',
+  // The clips Facebook Page (Reels since Dec 14 2026). Empty hides its button and tile.
+  clipsFacebook: 'https://www.facebook.com/drwitnesserxclips',
   // The clips channel's own id. The clips board is filled from this channel's public feed (see the README).
   clipsChannelId: 'UC5w95yv5JkfiUGl20Uxecfw',
 
