@@ -263,7 +263,9 @@ body.strike .pane-c { animation-delay: .22s; }
 .head h2 { margin: 14px 0 6px; font: 900 italic clamp(40px, 6vw, 72px)/.9 var(--display); letter-spacing: -.02em; text-transform: uppercase; color: var(--text); }
 .head p { max-width: 60ch; margin: 0; color: var(--muted); }
 .hint-touch { display: none; }
-@media (hover: none) { .hint-hover { display: none; } .hint-touch { display: inline; } }
+/* Samsung phones claim their touch screen can hover, so a coarse pointer or a phone-size screen counts as
+   touch too. app.js uses the same test to develop the films as they scroll by. */
+@media (hover: none), (pointer: coarse), (max-width: 700px) { .hint-hover { display: none; } .hint-touch { display: inline; } }
 
 /* ---------- Clips: the film wall ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
