@@ -260,7 +260,9 @@
     $(sel).addEventListener('load', standardThumb, true);
     $(sel).addEventListener('error', standardThumb, true);
   });
-  if ('IntersectionObserver' in window && window.matchMedia && matchMedia('(hover: none)').matches) {
+  // Samsung phones claim their touch screen can hover: the same test as .hint-touch in style.css.
+  const TOUCH = '(hover: none), (pointer: coarse), (max-width: 700px)';
+  if ('IntersectionObserver' in window && window.matchMedia && matchMedia(TOUCH).matches) {
     seer = new IntersectionObserver(seen => seen.forEach(s => {
       if (s.isIntersecting) { s.target.classList.add('developed'); seer.unobserve(s.target); }
     }), { threshold: .7 });
