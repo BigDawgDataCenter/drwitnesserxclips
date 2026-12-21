@@ -16,11 +16,12 @@
 @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url(/assets/fonts/plex-mono-700.woff2) format('woff2'); }
 @font-face { font-family: 'Permanent Marker'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/permanent-marker-400.woff2) format('woff2'); }
 * { box-sizing: border-box; }
+html { color-scheme: only dark; }
 body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; color: #eef6fb; font: 500 17px/1.5 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
-  background: radial-gradient(70% 46% at 50% 0%, rgba(118, 198, 255, .13), transparent 72%), linear-gradient(180deg, #0b131b 0%, #05080c 62%); }
+  background: radial-gradient(70% 46% at 50% 0%, rgba(118, 198, 255, .13), transparent 72%), linear-gradient(180deg, #0b131b 0%, #05080c 62%); overflow-x: hidden; }
 /* one pane of the wall viewer, with a film that never got exposed */
 .viewer { position: relative; width: min(100%, 470px); padding: 36px 14px 14px; border-radius: 16px; background: linear-gradient(180deg, #2b3540 0%, #1a222b 9%, #11181f 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 30px 70px rgba(0, 0, 0, .65), 0 0 150px rgba(118, 198, 255, .17); }
-.plate { position: absolute; top: 12px; left: 0; right: 0; margin: 0; text-align: center; font: 700 10px/1 'IBM Plex Mono', ui-monospace, Consolas, monospace; letter-spacing: .3em; text-transform: uppercase; color: #7f8f9e; }
+.plate { position: absolute; top: 12px; left: 0; right: 0; margin: 0; text-align: center; font: 700 12px/1 'IBM Plex Mono', ui-monospace, Consolas, monospace; letter-spacing: .18em; text-transform: uppercase; color: #8b9aab; }
 .plate b { color: #b9c6d2; }
 .pane { position: relative; padding: 11px 16px 22px; border-radius: 5px; background: radial-gradient(130% 80% at 50% 0%, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 58%), linear-gradient(180deg, #e6f6ff, #a6d7fa); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45), inset 0 0 44px rgba(118, 198, 255, .6); animation: strike 1s linear both; }
 .pane::before { content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 12px; border-radius: 5px 5px 0 0; background: linear-gradient(180deg, #34404c, #161d25); }
@@ -29,14 +30,14 @@ body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding
 .film::before, .film::after { content: ""; position: absolute; top: -8px; width: 34px; height: 14px; border-radius: 3px; background: linear-gradient(180deg, #5b6774, #232c36); box-shadow: 0 2px 3px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .3); }
 .film::before { left: 15%; }
 .film::after { right: 15%; }
-.edge { display: flex; justify-content: space-between; margin: 0 0 54px; font: 700 10px/1.2 'IBM Plex Mono', ui-monospace, Consolas, monospace; letter-spacing: .2em; text-transform: uppercase; color: rgba(223, 242, 255, .4); }
+.edge { display: flex; justify-content: space-between; margin: 0 0 54px; font: 700 12px/1.2 'IBM Plex Mono', ui-monospace, Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; color: rgba(223, 242, 255, .62); }
 h1 { margin: 0; font: 900 italic clamp(54px, 15vw, 84px)/.86 'Kanit', 'Arial Black', Impact, sans-serif; letter-spacing: -.02em; text-transform: uppercase; text-shadow: 0 0 22px rgba(130, 205, 255, .5); }
 .note { margin: 14px 0 0; font: 400 24px/1.1 'Permanent Marker', 'Comic Sans MS', cursive; color: #ff8a2a; transform: rotate(-3deg); transform-origin: 0 50%; }
 p.say { margin: 22px 0 0; max-width: 30ch; color: rgba(223, 242, 255, .7); }
-a { display: inline-flex; margin-top: 26px; padding: 13px 18px; border: 1px solid #ffd27a; border-radius: 10px; font: 700 14px/1 'Chakra Petch', sans-serif; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: #1d0f04; background: linear-gradient(180deg, #ffc64d 0%, #ff8a1f 48%, #f25a0c 100%); box-shadow: 0 4px 0 #9c3605, 0 12px 28px rgba(255, 106, 0, .28); }
-a:hover { filter: brightness(1.08); }
+a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 26px; padding: 13px 18px; border: 1px solid #ffd27a; border-radius: 10px; font: 700 14px/1 'Chakra Petch', sans-serif; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: #1d0f04; background: linear-gradient(180deg, #ffc64d 0%, #ff8a1f 48%, #f25a0c 100%); box-shadow: 0 4px 0 #9c3605, 0 12px 28px rgba(255, 106, 0, .28); }
 a:active { transform: translateY(3px); box-shadow: 0 1px 0 #9c3605; }
 a:focus-visible { outline: 2px solid #ffc64d; outline-offset: 4px; }
+@media (hover: hover) { a:hover { filter: brightness(1.08); } }
 @media (prefers-reduced-motion: reduce) { .pane { animation: none; } }
 </style>
 <script>
