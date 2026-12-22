@@ -167,8 +167,9 @@
       const back = zoneParts(new Date(guess), s.tz);
       const offset = Date.UTC(+back.year, +back.month - 1, +back.day, +back.hour, +back.minute) - guess;
       const at = new Date(guess - offset);
-      // While he is off air, today's slot stops counting once it is an hour old. A holiday's stops at once.
-      const hours = live !== false ? 5 : holiday(at) ? 0 : 1;
+      // While he is off air, today's slot stops counting once it is an hour old. A holiday's stops at once, also
+      // while nobody knows yet whether he is live: no "any minute now" on Christmas morning.
+      const hours = live !== true && holiday(at) ? 0 : live === false ? 1 : 5;
       if (at.getTime() + hours * 3600000 > now.getTime()) return at;
     }
     return null;
