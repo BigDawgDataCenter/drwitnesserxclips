@@ -1,0 +1,93 @@
+/* Dr.Witnesser X Clips: the Christmas lights. The pieces styled here are put on the page by christmas.js, which
+   does it only between the two dates in config.js; `xmas` on the body says that they are up. */
+.xmas main { overflow-x: hidden; overflow-x: clip; } /* the glow and the strings reach the edge of the screen, and no further */
+
+/* ---------- A string of lights ---------- */
+.string { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.wires { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
+.wires path { fill: none; stroke: #1d5a3b; stroke-width: 2.4; stroke-linecap: round; }
+.wires .shade { stroke: rgba(0, 8, 16, .35); stroke-width: 4; transform: translateY(3px); }
+.hook { position: absolute; width: 10px; height: 8px; margin: -5px 0 0 -5px; border-radius: 3px; background: linear-gradient(180deg, #7d8a97, #2c3640); box-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+
+/* A big old-fashioned glass bulb. The clear border around it is room for a thumb. */
+.bulb { --w: 18px; --h: 30px; --halo: 190px; position: absolute; box-sizing: content-box; width: var(--w); height: var(--h); margin: -12px 0 0 calc(var(--w) / -2 - 12px); border: 12px solid transparent; transform-origin: 50% 10px; transform: rotate(var(--tilt)); }
+.bulb.red { --c: 255, 48, 44; --hot: 255, 150, 130; --deep: 120, 6, 12; }
+.bulb.gold { --c: 255, 190, 48; --hot: 255, 240, 178; --deep: 146, 84, 4; }
+.bulb.green { --c: 36, 222, 104; --hot: 176, 255, 200; --deep: 4, 84, 42; }
+.bulb.blue { --c: 52, 138, 255; --hot: 170, 214, 255; --deep: 8, 42, 132; }
+.bulb.ember { --c: 255, 118, 22; --hot: 255, 208, 150; --deep: 140, 48, 4; }
+/* the socket */
+.bulb::before { content: ""; position: absolute; z-index: 2; left: 50%; top: -2px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 2px 2px 1px 1px; background: repeating-linear-gradient(180deg, #2f7a53 0 1.5px, #174a30 1.5px 3px); box-shadow: 0 1px 1px rgba(0, 0, 0, .4); }
+/* the glass, cold and then lit */
+.bulb::after, .bulb b::after { --glass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 26' preserveAspectRatio='none'%3E%3Cpath d='M4.6 0H11.4C14 3.5 15.6 6.6 15.6 10C15.6 15.6 11.6 21.6 9 25C8.4 25.8 7.6 25.8 7 25C4.4 21.6 .4 15.6 .4 10C.4 6.6 2 3.5 4.6 0Z'/%3E%3C/svg%3E"); content: ""; position: absolute; inset: 6px 0 0; -webkit-mask: var(--glass) center / 100% 100% no-repeat; mask: var(--glass) center / 100% 100% no-repeat; }
+.bulb::after { background: radial-gradient(26% 20% at 33% 30%, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0)), linear-gradient(100deg, rgb(var(--c)) 8%, rgb(var(--deep)) 92%); }
+.bulb b { position: absolute; z-index: 1; inset: 0; opacity: 0; transition: opacity .12s; }
+.bulb b::before { content: ""; position: absolute; left: 50%; top: 60%; width: var(--halo); height: var(--halo); margin: calc(var(--halo) / -2); pointer-events: none; background: radial-gradient(circle, rgba(var(--c), .9) 0, rgba(var(--c), .42) 9%, rgba(var(--c), .2) 20%, rgba(var(--c), .075) 38%, rgba(var(--c), 0) 64%); }
+.bulb b::after { background: radial-gradient(58% 44% at 50% 40%, #fff 22%, rgba(var(--hot), .95) 52%, rgba(var(--c), 0) 100%), rgb(var(--c)); }
+
+/* Lights off: the current runs up the cord and along the string, bulb by bulb, and the tug on the cord sets them
+   swinging. Then every third one breathes at its own slow pace: enough to keep the string alive, and easy on a
+   phone. No bulb ever blinks: a full breath takes 7 seconds or more. With reduced motion (style.css) they are
+   simply on. */
+.lights-off .bulb { animation: swing 2s calc(.2s + var(--n) * 14ms) ease-out; }
+.lights-off .bulb b { opacity: 1; transition: opacity .3s calc(.35s + var(--n) * 26ms); }
+.lights-off .bulb:nth-of-type(3n) b { animation: breath var(--pace) calc(2.4s + var(--wait)) ease-in-out infinite alternate; }
+@keyframes breath { from { opacity: 1; } to { opacity: .58; } }
+@keyframes swing { 0%, 100% { rotate: 0deg; } 14% { rotate: 11deg; } 34% { rotate: -8deg; } 54% { rotate: 5deg; } 74% { rotate: -2.5deg; } 88% { rotate: 1deg; } }
+
+/* the wall behind the viewer takes on their colours */
+.xmas .hero { position: relative; }
+.xmas .hero::before { content: ""; position: absolute; z-index: -1; left: 50%; top: -60px; bottom: 0; width: 100vw; margin-left: -50vw; pointer-events: none; opacity: 0; transition: opacity .3s; background:
+  radial-gradient(34% 46% at 12% 18%, rgba(255, 70, 50, .17), transparent 72%), radial-gradient(30% 40% at 37% 12%, rgba(255, 180, 60, .13), transparent 72%),
+  radial-gradient(30% 40% at 63% 12%, rgba(60, 220, 120, .12), transparent 72%), radial-gradient(34% 46% at 88% 18%, rgba(70, 140, 255, .17), transparent 72%); }
+.xmas.lights-off .hero::before { opacity: 1; transition: opacity 1.4s .7s; }
+
+/* on the viewer the bulbs can be tapped; over the sections they are only there to look at */
+.viewer .bulb { pointer-events: auto; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.xmas .clips, .xmas .dose, .xmas .follow { position: relative; }
+.garland { inset: 6px auto auto 50%; height: 80px; transform: translateX(-50%); }
+
+/* ---------- Grease pencil ---------- */
+.greeting, .nudge { position: absolute; margin: 0; font: 400 23px/.98 var(--pencil); color: var(--note); pointer-events: none; }
+.greeting { left: clamp(18px, 1.9vw, 28px); top: 58px; font-size: clamp(27px, 10.9vw - 84px, 40px); transform: rotate(-5deg); }
+.greeting span { display: block; }
+.greeting span + span { margin-left: .5em; }
+.xmas .desk { position: relative; }
+.nudge { right: 168px; top: 50%; display: flex; align-items: flex-end; gap: 8px; white-space: nowrap; transform: rotate(-3deg); transition: opacity .5s; }
+.nudge svg { flex: none; width: 2em; height: 1em; }
+.nudge path { fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.lights-off .nudge { opacity: 0; transition: opacity .1s; }
+.hint { display: none; }
+@media (hover: none), (pointer: coarse), (max-width: 700px) { body:not(.lights-off) .hint { display: inline; } body:not(.lights-off) .print { display: none; } }
+
+/* ---------- The hat, the present and the daily dose ---------- */
+.xmas .brand { position: relative; }
+.hat { position: absolute; left: -4px; top: 50%; width: 22px; margin-top: -25px; line-height: 0; transform: rotate(-16deg); }
+.gift { fill: none; stroke: var(--bone); stroke-width: 1.5; stroke-opacity: .5; }
+.gift .ribbon { fill: rgba(190, 230, 255, .09); }
+.gift .knot { fill: rgba(190, 230, 255, .22); stroke-opacity: .8; }
+.xmas .rx::before { background: repeating-linear-gradient(115deg, #d5332b 0 9px, #f7f0e2 9px 18px); opacity: .92; }
+.holly { position: absolute; right: 24px; top: 24px; width: 92px; line-height: 0; transform: rotate(7deg); }
+.holly path { fill: rgba(38, 120, 70, .2); stroke: #1f6b3f; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.holly circle { fill: #d5332b; stroke: #8d1712; stroke-width: 1.5; }
+.xmas.lights-off .rx, .xmas.lights-off .hours { filter: brightness(.72) sepia(.22); }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1020px) {
+  /* The headline leaves no room above it, but plenty beside it. */
+  .greeting { left: auto; right: 14px; font-size: clamp(24px, 3vw, 31px); text-align: center; transform: rotate(6deg); }
+  .greeting span + span { margin-left: 0; }
+  .nudge { font-size: clamp(16px, 3.6vw - 10px, 23px); }
+}
+/* Two films side by side: a hook sits in the middle, right where the viewer's name plate is. */
+@media (min-width: 701px) and (max-width: 1020px) { .xmas .viewer-plate { left: 26.5%; } }
+@media (max-width: 700px) {
+  .bulb { --w: 15px; --h: 25px; --halo: 150px; }
+  .garland { top: 0; }
+  .greeting { right: 10px; font-size: clamp(14px, 8.5vw - 13.5px, 24px); }
+  .nudge { left: 0; right: 0; top: auto; bottom: 0; justify-content: center; font-size: 21px; transform: rotate(-2deg); }
+  .nudge svg { transform: translateY(-6px) rotate(-34deg); }
+}
+@media (max-width: 380px) {
+  .hat { left: -3px; width: 18px; margin-top: -21px; }
+}

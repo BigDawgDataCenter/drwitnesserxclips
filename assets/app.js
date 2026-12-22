@@ -151,6 +151,11 @@
     const o = {}; f.formatToParts(d).forEach(p => { o[p.type] = p.value; });
     return o;
   }
+  // The name of the holiday a stream would fall on (config.js), or nothing.
+  function holiday(at) {
+    const p = zoneParts(at, C.schedule.tz);
+    return (C.holidays || {})[p.month + '-' + p.day] || '';
+  }
   function nextStream(now) {
     const s = C.schedule, wd = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
     for (let add = 0; add < 8; add++) {
@@ -162,8 +167,10 @@
       const back = zoneParts(new Date(guess), s.tz);
       const offset = Date.UTC(+back.year, +back.month - 1, +back.day, +back.hour, +back.minute) - guess;
       const at = new Date(guess - offset);
-      // While he is off air, today's slot stops counting once it is an hour old.
-      if (at.getTime() + (live === false ? 1 : 5) * 3600000 > now.getTime()) return at;
+      // While he is off air, today's slot stops counting once it is an hour old. A holiday's stops at once, also
+      // while nobody knows yet whether he is live: no "any minute now" on Christmas morning.
+      const hours = live !== true && holiday(at) ? 0 : live === false ? 1 : 5;
+      if (at.getTime() + hours * 3600000 > now.getTime()) return at;
     }
     return null;
   }
@@ -172,10 +179,11 @@
     const now = new Date(), at = nextStream(now), cd = $('#countdown');
     if (!at) return;
     const local = at.toLocaleString([], { weekday: 'long', hour: 'numeric', minute: '2-digit' });
+    const off = holiday(at), next = 'Next stream: ' + local + ' your time' + (off ? ', if he streams on ' + off : '');
     $('#next-label').textContent = live === true ? 'On air' : live === false ? 'Standby' : 'Twitch';
-    $('#next-time').textContent = live === true ? (liveFor ? 'Live for ' + liveFor : 'Live right now') : 'Next stream: ' + local + ' your time';
-    $('#lede').textContent = live === true ? 'Live right now on Twitch.' : 'Next stream: ' + local + ' your time.';
-    $$('[data-next]').forEach(el => { el.textContent = local; });
+    $('#next-time').textContent = live === true ? (liveFor ? 'Live for ' + liveFor : 'Live right now') : next;
+    $('#lede').textContent = live === true ? 'Live right now on Twitch.' : next + '.';
+    $$('[data-next]').forEach(el => { el.textContent = local + (off ? ' (' + off + ')' : ''); });
     if (live === true) { cd.innerHTML = '<span class="now">' + esc(liveFor ? 'Live for ' + liveFor : 'On air') + '</span>'; return; }
     const ms = at - now;
     if (ms <= 0) { cd.innerHTML = '<span class="now">Any minute now</span>'; return; }
