@@ -5,11 +5,12 @@ Static site, no build. Hosted on GitHub Pages.
 ## What to edit
 
 - `assets/config.js` is the one place for channel facts: his Twitch name and account number, the clips YouTube,
-  Instagram and Facebook links, his own TikTok, X, Discord and tip links, the stream schedule, and `clipTimes` (when new
-  clips usually go up, in plain words). An empty value hides its button, tile or line.
-- After changing a file in `assets/` (the stylesheets, `config.js` or `app.js`), change the `?v=` after its
-  name in `index.html`, `privacy.html` and `terms.html` (today `?v=20261221a`). GitHub Pages lets a browser keep
-  a file for up to 10 minutes, and a new `?v=` makes it fetch the new one at once.
+  Instagram and Facebook links, his own TikTok, X, Discord and tip links, the stream schedule, `holidays` (stream days
+  he may well take off), `clipTimes` (when new clips usually go up, in plain words) and `christmas` (the first and
+  last day of the Christmas lights). An empty value hides its button, tile or line.
+- After changing a file in `assets/` (a stylesheet or a script), change the `?v=` after its name in every page that
+  loads it: `index.html`, `privacy.html` and `terms.html` (the newest today is `?v=20261223a`). GitHub Pages lets a
+  browser keep a file for up to 10 minutes, and a new `?v=` makes it fetch the new one at once.
 - This site is about one name only. `twitchId` is the account number behind the Twitch name, and it never
   changes. The page asks decapi.me whether the name still belongs to that number. If the channel stops using
   the name, the site goes quiet by itself: the player, the countdown and every link to Twitch and to
@@ -46,7 +47,14 @@ Static site, no build. Hosted on GitHub Pages.
   whole row, because YouTube's player has to be at least 200 x 200.
 - The light switch under the viewer turns the room lights off: the glass goes dark, the films glow and the clips
   show in their own colours. Nothing is stored; the page always opens with the lights on.
-- The next-stream countdown comes from `schedule` in `config.js` and is shown in the visitor's own time zone.
+- The next-stream countdown comes from `schedule` in `config.js` and is shown in the visitor's own time zone. When
+  the next stream would fall on one of the `holidays`, the page does not promise it: "if he streams on Christmas Day".
+- The Christmas lights (`assets/christmas.js` and `assets/christmas.css`) go up by themselves every December 1 and
+  come down after January 5, Twelfth Night. A string hangs on the viewer with its cord in the light switch: lights
+  off, and the bulbs come on one by one, starting at the switch. Tapping a bulb works the switch too. They breathe
+  slowly and never blink, and for a visitor who asks for less motion they are simply on. The controller becomes an
+  X-ray of a wrapped present, and from December 23 every day has a verse of its own. On any other day the two files
+  add nothing to the page. To take the lights out for good, delete the two files and their two lines in `index.html`.
 - Verse of the day: King James Version (public domain), whole verses, word for word, 31 in rotation. They are
   chosen to lead with love: kindness, friendship, peace, joy and courage.
 - No cookies of our own, no browser storage, no analytics. Fonts are served from this site.

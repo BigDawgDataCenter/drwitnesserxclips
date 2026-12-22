@@ -65,7 +65,7 @@
     [...rows.keys()].sort((a, b) => a - b).forEach((top, r) => {
       const row = rows.get(top).sort((a, b) => a.l - b.l);
       // The lower rows hang from the gap above their films, closer to the print along the edge: a shallower swag.
-      const end = r ? 5 : 21, y = r ? top - 5 : screw, sag = r ? 15 : phone ? 19 : 23;
+      const end = r ? 5 : 21, y = r ? top - 5 : screw, sag = phone ? (r ? 15 : 19) : r ? 12 : 23;
       const hooks = [end, ...row.slice(1).map((p, i) => (row[i].r + p.l) / 2), W - end];
       // One film across a whole tablet gets two swags.
       if (row.length === 1 && W > 600) hooks.splice(1, 0, W / 2);
@@ -77,10 +77,10 @@
     string(viewerString, spans, { pitch: phone ? 41 : 48, cord });
 
     // Over each section: from wall to wall, whatever the screen.
-    const wall = document.documentElement.clientWidth, n = Math.max(1, Math.round(wall / 380));
+    const wall = document.documentElement.clientWidth, n = Math.max(1, Math.round(wall / 380)), deep = phone ? 18 : Math.min(32, wall / 40);
     sections.forEach((g, i) => {
       g.style.width = wall + 'px';
-      string(g, Array.from({ length: n }, (_, k) => [wall / n * k, 6, wall / n * (k + 1), 6, phone ? 18 : 32]), { pitch: phone ? 42 : 48, shift: i * 2 + 1 });
+      string(g, Array.from({ length: n }, (_, k) => [wall / n * k, 6, wall / n * (k + 1), 6, deep]), { pitch: phone ? 42 : 48, shift: i * 2 + 1 });
     });
   }
   let queued = 0;
@@ -89,11 +89,6 @@
   addEventListener('resize', rehang);
   // The lettering and the clips load after this and can move the films and the switch.
   if ('ResizeObserver' in window) { const ro = new ResizeObserver(rehang); [viewer, $('.desk'), ...panes].forEach(el => ro.observe(el)); }
-  // Only the strings on the screen breathe, to go easy on a phone's battery.
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(seen => seen.forEach(s => s.target.classList.toggle('near', s.isIntersecting)));
-    [viewerString, ...sections].forEach(g => io.observe(g));
-  }
 
   // The bulbs work the switch too, so nobody on a phone has to go looking for it.
   viewerString.addEventListener('click', () => lights.click());

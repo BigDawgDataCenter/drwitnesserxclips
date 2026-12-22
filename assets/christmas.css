@@ -26,11 +26,12 @@
 .bulb b::after { background: radial-gradient(58% 44% at 50% 40%, #fff 22%, rgba(var(--hot), .95) 52%, rgba(var(--c), 0) 100%), rgb(var(--c)); }
 
 /* Lights off: the current runs up the cord and along the string, bulb by bulb, and the tug on the cord sets them
-   swinging. Then each one breathes at its own slow pace. No bulb ever blinks: a full breath takes 7 seconds or
-   more. With reduced motion (style.css) they are simply on. */
+   swinging. Then every third one breathes at its own slow pace: enough to keep the string alive, and easy on a
+   phone. No bulb ever blinks: a full breath takes 7 seconds or more. With reduced motion (style.css) they are
+   simply on. */
 .lights-off .bulb { animation: swing 2s calc(.2s + var(--n) * 14ms) ease-out; }
 .lights-off .bulb b { opacity: 1; transition: opacity .3s calc(.35s + var(--n) * 26ms); }
-.lights-off .near .bulb b { animation: breath var(--pace) calc(2.4s + var(--wait)) ease-in-out infinite alternate; }
+.lights-off .bulb:nth-of-type(3n) b { animation: breath var(--pace) calc(2.4s + var(--wait)) ease-in-out infinite alternate; }
 @keyframes breath { from { opacity: 1; } to { opacity: .58; } }
 @keyframes swing { 0%, 100% { rotate: 0deg; } 14% { rotate: 11deg; } 34% { rotate: -8deg; } 54% { rotate: 5deg; } 74% { rotate: -2.5deg; } 88% { rotate: 1deg; } }
 
@@ -48,12 +49,12 @@
 
 /* ---------- Grease pencil ---------- */
 .greeting, .nudge { position: absolute; margin: 0; font: 400 23px/.98 var(--pencil); color: var(--note); pointer-events: none; }
-.greeting { left: clamp(18px, 1.9vw, 28px); top: 58px; font-size: clamp(30px, 3.4vw, 40px); transform: rotate(-5deg); }
+.greeting { left: clamp(18px, 1.9vw, 28px); top: 58px; font-size: clamp(27px, 10.9vw - 84px, 40px); transform: rotate(-5deg); }
 .greeting span { display: block; }
 .greeting span + span { margin-left: .5em; }
 .xmas .desk { position: relative; }
 .nudge { right: 168px; top: 50%; display: flex; align-items: flex-end; gap: 8px; white-space: nowrap; transform: rotate(-3deg); transition: opacity .5s; }
-.nudge svg { flex: none; width: 46px; height: 23px; }
+.nudge svg { flex: none; width: 2em; height: 1em; }
 .nudge path { fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
 .lights-off .nudge { opacity: 0; transition: opacity .1s; }
 .hint { display: none; }
@@ -71,17 +72,22 @@
 .holly circle { fill: #d5332b; stroke: #8d1712; stroke-width: 1.5; }
 .xmas.lights-off .rx, .xmas.lights-off .hours { filter: brightness(.72) sepia(.22); }
 
-/* two films side by side: a hook sits in the middle, right where the viewer's name plate is */
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1020px) {
+  /* The headline leaves no room above it, but plenty beside it. */
+  .greeting { left: auto; right: 14px; font-size: clamp(24px, 3vw, 31px); text-align: center; transform: rotate(6deg); }
+  .greeting span + span { margin-left: 0; }
+  .nudge { font-size: clamp(16px, 3.6vw - 10px, 23px); }
+}
+/* Two films side by side: a hook sits in the middle, right where the viewer's name plate is. */
 @media (min-width: 701px) and (max-width: 1020px) { .xmas .viewer-plate { left: 26.5%; } }
 @media (max-width: 700px) {
   .bulb { --w: 15px; --h: 25px; --halo: 150px; }
   .garland { top: 0; }
-  .greeting { left: auto; right: 12px; font-size: 19px; text-align: center; transform: rotate(6deg); }
-  .greeting span + span { margin-left: 0; }
+  .greeting { right: 10px; font-size: clamp(14px, 8.5vw - 13.5px, 24px); }
   .nudge { left: 0; right: 0; top: auto; bottom: 0; justify-content: center; font-size: 21px; transform: rotate(-2deg); }
-  .nudge svg { width: 40px; height: 20px; transform: translateY(-6px) rotate(-34deg); }
+  .nudge svg { transform: translateY(-6px) rotate(-34deg); }
 }
 @media (max-width: 380px) {
-  .greeting { right: 9px; font-size: 17px; }
   .hat { left: -3px; width: 18px; margin-top: -21px; }
 }
