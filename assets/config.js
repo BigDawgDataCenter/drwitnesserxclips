@@ -23,7 +23,7 @@ window.DOC = {
 
   // His own channels. An empty value hides that button or tile.
   tiktok: 'https://www.tiktok.com/@drwitnesserx',
-  x: 'https://x.com/DrWitnesserX',
+  x: 'https://x.com/TheFSheriff',
   discord: 'https://discord.gg/wstmhCj7mA',
   tip: '',
 
