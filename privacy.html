@@ -36,6 +36,7 @@
     <li>Anything with a sign of a child never posts on its own. It is discarded, or it waits for a person.</li>
     <li>To make clips, the tool reads the stream's public chat for a few minutes at a time and sends text (never video, audio or names) to an AI service. Details are below.</li>
     <li>On Instagram, the tool reads only the totals Instagram shows us about our own posts and our own account, such as views, reach and watch time. Nothing in them says who watched, and it never reads messages. Our team also reads the comments under our own Instagram posts, as described under "Instagram Reels" below.</li>
+    <li>We take hateful comments under our own posts down and keep a private record of them for a while, as described under "Keeping the comments kind" below.</li>
     <li>Want a clip changed or taken down? Email us and it comes down the same day.</li>
   </ul>
 
@@ -56,7 +57,7 @@
   <ul>
     <li>The tool uses <b>YouTube API Services</b>. It is used only by our team to publish to our own channel and is not offered to the public. By using it you agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a>, and Google's handling of data is covered by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</li>
     <li>It asks Google for exactly one permission, upload only (<code>https://www.googleapis.com/auth/youtube.upload</code>). It uploads videos to our own signed-in channel, DrWitnesserX Clips, and keeps a record of what we posted: the title and links.</li>
-    <li>It cannot read the channel, comments or analytics. It never reads anyone's watch history, subscriptions, email or other Google data, and it never accesses any other channel or account.</li>
+    <li>The clip tool cannot read the channel, comments or analytics. It never reads anyone's watch history, subscriptions, email or other Google data, and it never accesses any other channel or account.</li>
     <li>The only Google account connected to it for this channel is our own. We can disconnect it at any time from the <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google security settings page</a>.</li>
   </ul>
 
@@ -68,7 +69,7 @@
     <li><b>How long.</b> Usually a minute or two. If Instagram is slow, the tool gives up after about 15 minutes and deletes the file. If something goes wrong, our computer removes any file older than 20 minutes the next time it checks, which is every 10 minutes. And before each file goes up, our computer starts a clean-up job on GitHub that deletes it about 30 minutes later, even if our computer goes off in the meantime. Nothing goes up unless GitHub has accepted that job, though GitHub does not promise to run it exactly on time.</li>
     <li><b>If a file will not delete,</b> or that clean-up job on GitHub does not report back, the tool raises an alarm and stops posting to Instagram until it is fixed.</li>
     <li><b>How the tool is connected.</b> It is connected to our Instagram account with Instagram's own login, not through Facebook. It uses that connection to check which account it is connected to, to publish Reels, to read back each post's link, and to read the numbers Instagram shows us about our own posts and our own account. For each post: views, reach, likes, saves, shares, how long it was watched (the average and the total watch time) and how many comments it has. For the account: how many people our posts reached and how many views they got each day, split into people who follow us and people who do not. These are totals, with nothing about who watched. We use those numbers to learn which kinds of clips people enjoy. The posting tool never reads or sends messages.</li>
-    <li><b>Comments.</b> We read the comments under our own Instagram posts. Our private dashboard asks Instagram for them when one of us opens it: what was written, the username, the time and the likes. It shows them to our team and keeps no copy, so a comment you delete on Instagram is gone there too. They are not sent to any AI, sold or shared.</li>
+    <li><b>Comments.</b> We read the comments under our own Instagram posts. Our private dashboard asks Instagram for them when one of us opens it: what was written, the username, the time and the likes. It shows them to our team and keeps no copy itself, so a comment you delete on Instagram is gone there too. The dashboard sends them to no AI, and they are never sold or shared. How we handle hateful ones is under "Keeping the comments kind" below.</li>
     <li>The only Instagram account connected to the tool is our own, and we can disconnect it at any time in Instagram's settings.</li>
     <li>Posting there is subject to the <a href="https://help.instagram.com/581066165581870" target="_blank" rel="noopener">Instagram Terms of Use</a> and the <a href="https://developers.facebook.com/terms/" target="_blank" rel="noopener">Meta Platform Terms</a>. Meta's handling of data is covered by the <a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener">Meta Privacy Policy</a>, and files on GitHub by <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.</li>
   </ul>
@@ -86,9 +87,19 @@
   <p>A clip that has posted to YouTube may also be posted, about an hour later, as a Reel on our own Facebook Page, <b>Dr.Witnesser X Clips</b>. The same checks come first: the child-safety filter, and the automated read right before posting. Anything with a sign of a child, or that the tool could not hear clearly, waits for a person before it can post anywhere.</p>
   <ul>
     <li><b>How a clip gets to Facebook.</b> The tool sends the video file straight from our computer to Facebook. No public web address is involved, and nothing is put on GitHub for it.</li>
-    <li><b>How the tool is connected.</b> Through a small Facebook app of our own that only our team can use. It has permission to list the Pages we manage, to read our Page's basic details and to publish to it. The tool uses that connection to publish Reels, to check that Facebook has finished processing each one, and to read back each post's link. It does not read any numbers from Facebook, and it never reads or sends messages or reads what comments say.</li>
+    <li><b>How the tool is connected.</b> Through a small Facebook app of our own that only our team can use. It has permission to list the Pages we manage, to read our Page's basic details and to publish to it. The tool uses that connection to publish Reels, to check that Facebook has finished processing each one, and to read back each post's link. The tool does not read any numbers from Facebook, and it never reads or sends messages or reads what comments say.</li>
     <li>The only Facebook Page connected to the tool is our own, and we can disconnect it at any time in the Page's settings.</li>
     <li>Posting there is subject to the <a href="https://www.facebook.com/terms" target="_blank" rel="noopener">Facebook Terms of Service</a> and the <a href="https://developers.facebook.com/terms/" target="_blank" rel="noopener">Meta Platform Terms</a>. Meta's handling of data is covered by the <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta Privacy Policy</a>.</li>
+  </ul>
+
+  <h2>Keeping the comments kind</h2>
+  <p>You can disagree with us, roast us and tell us a clip was bad. Hate, slurs, threats and plain insults come down.</p>
+  <ul>
+    <li>We read the public comments and replies under our own posts on YouTube, Instagram, Threads and Facebook, on those sites themselves. An AI assistant, Anthropic's Claude, helps our team read and sort them. YouTube's own filters may also hold a comment before it shows.</li>
+    <li>When we take a comment down, we keep a private record of it: the words, the username, the link, when it was posted, and why it came down. It is there for reports to the platform and for appeals. Only our team sees it.</li>
+    <li>Those records are deleted after 30 days for YouTube and after 90 days for the other sites.</li>
+    <li>We also keep simple counts, such as how many insults or kind comments a month had. They have no names, links or words in them.</li>
+    <li>Think we got yours wrong, or want your record deleted? Email <a href="mailto:witnesser@bigdaddydatacenter.com">witnesser@bigdaddydatacenter.com</a>.</li>
   </ul>
 
   <h2>Twitch chat</h2>
@@ -108,6 +119,7 @@
     <li><b>Finished clips and working logs on our computer:</b> deleted after 30 days.</li>
     <li><b>Clips we set aside (quarantine):</b> never posted. The clip, and its preview in our private review tool, are kept for up to 60 days after that decision so we can look again, then deleted automatically.</li>
     <li><b>Numbers about our own Instagram posts and account</b> (views, reach, watch time, likes and the like): kept on our computer so we can compare clips over time. They are totals, with nothing about who watched.</li>
+    <li><b>Records of comments we took down:</b> 30 days for YouTube, 90 days for the other sites.</li>
     <li><b>The temporary Instagram or Threads file on GitHub:</b> deleted once Instagram or Threads has it, usually within a minute or two (see Instagram Reels above for the worst cases).</li>
     <li><b>Previews of clips waiting for approval:</b> kept in a private GitHub repository that only our reviewer can see.</li>
     <li><b>Kept:</b> the title and links of what we posted. Clips on YouTube, Instagram, Threads and Facebook stay up until we remove them there.</li>
